@@ -1,0 +1,86 @@
+/* One continuous midnight canvas, with soft moving light and a fine grain. */
+body { background: #080a18; color: #f6f5fc; }
+body::before, body::after { display: none; }
+.site-atmosphere { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #080a18; }
+.site-atmosphere::before { content: ""; position: absolute; inset: -35%; background: radial-gradient(ellipse at 25% 30%, rgba(92, 70, 180, .19), transparent 43%), radial-gradient(ellipse at 75% 65%, rgba(42, 95, 175, .13), transparent 42%); animation: ambient-light 28s ease-in-out infinite alternate; }
+.site-atmosphere::after { content: ""; position: absolute; inset: 0; opacity: .12; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"); background-size: 180px 180px; }
+@keyframes ambient-light { from { transform: translate3d(-3%, -2%, 0) scale(1); } to { transform: translate3d(3%, 2%, 0) scale(1.06); } }
+body > section, body > footer { position: relative; z-index: 1; }
+.hero, .services, .portfolio, .visibility-section, .ab-testing, .results, .production-section, .creative-stack, .reviews-section, .experience, .pricing, .contact, .footer { background: transparent; animation: none; }
+.portfolio::after, .experience::after, .results::after { display: none; }
+
+/* Restore the portrait, using the existing photo without changing the asset. */
+.header .profile-frame { display: block; width: 40px; height: 40px; overflow: hidden; border: 1px solid rgba(210,200,255,.65); border-radius: 50%; background: #171c35; box-shadow: 0 0 0 3px rgba(174,151,255,.1); }
+.header .profile-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.hero-content { text-align: center; }
+.hero-content > p { margin-left: auto; margin-right: auto; }
+.hero-btns { justify-content: center; }
+
+/* Section headings share a centered type system; the work and cards stay easy to scan. */
+section .section-header, .services .section-header, .visibility-heading, .production-heading, .stack-heading, .contact-intro { text-align: center; }
+.section-header, .services .section-header { max-width: 1000px; margin-left: auto; margin-right: auto; }
+.section-header .section-subtitle, .production-heading > p:last-child, .visibility-heading > p, .contact-intro > p { margin-left: auto; margin-right: auto; }
+.section-title, .services-title, .visibility-heading h2, .production-heading h2, .stack-heading h2, .contact-intro h2 { color: #f7f6fc; font-family: Archivo, Inter, sans-serif; font-size: clamp(2.55rem, 4.3vw, 4.4rem); line-height: 1.08; letter-spacing: -.045em; font-weight: 700; }
+.section-title span, .services-title em, .visibility-heading h2 span, .stack-heading h2 span, .contact-intro h2 span { color: #c9b5ff; -webkit-text-fill-color: currentColor; }
+.section-subtitle, .visibility-heading > p, .production-heading > p:last-child, .stack-heading > p, .contact-intro > p { color: #b9b9cd; }
+.visibility-heading { margin-left: auto; margin-right: auto; }
+.stack-heading { display: block; }
+.stack-heading > p { max-width: none; margin: 24px auto 0; }
+.stack-heading > p br { display: none; }
+.contact-intro { margin-left: auto; margin-right: auto; }
+.contact-label, .services-eyebrow, .section-tag, .stack-eyebrow, .production-heading .editorial-label { color: #c5b2ff; }
+
+/* Center the gallery filters while retaining wrapping and touch targets. */
+.portfolio-tabs { width: fit-content; max-width: 100%; flex-wrap: wrap; justify-content: center; margin-left: auto; margin-right: auto; padding: 7px; border: 1px solid rgba(198,183,255,.18); border-radius: 24px; background: rgba(28,30,58,.75); }
+.portfolio-tabs .tab-btn { min-height: 42px; border: 1px solid transparent; color: #d7d6e5; }
+.portfolio-tabs .tab-btn.active, .portfolio-tabs .tab-btn:hover { color: #161126; background: #c9b5ff; border-color: #c9b5ff; }
+
+/* Restore contrast for areas that previously sat on a light background. */
+.services .services-title, .service-title, .service-item, .service-item--primary, .service-item--supporting { color: #f5f4fc; }
+.service-item, .service-item--primary, .service-item--supporting, .service-item:last-child { border-color: rgba(205,198,236,.2); }
+.service-summary { color: #b5b5c7; }
+.service-arrow { color: #baa3ff; }
+.service-capabilities li { color: #d0cce2; border-color: #6a6082; }
+.service-item:hover .service-toggle, .service-item[open] .service-toggle { background: rgba(183,157,255,.08); }
+.contact-intro h2, .contact-list > .contact-tile, .contact-discord-link { color: #f6f4fd; }
+.contact-intro h2 span { color: #c9b5ff; }
+.contact-list > .contact-tile, .contact-discord-tile { background: rgba(31,31,53,.88); border-color: rgba(193,177,248,.2); box-shadow: 0 12px 30px rgba(0,0,0,.16); }
+.contact-list > .contact-tile:first-child { border-color: rgba(193,177,248,.2); }
+.contact-list > .contact-tile:hover, .contact-discord-tile:hover { background: rgba(45,42,72,.96); box-shadow: 0 18px 38px rgba(0,0,0,.24); }
+.contact-tile-copy strong { color: #f6f4fd; }
+.contact-tile-copy > span, .contact-tile-copy small { color: #c2bfd1; }
+.contact-tile-arrow { color: #c9b5ff; }
+.contact-discord-tile > button { color: #f5f2ff; border-color: #9984bf; }
+.contact-discord-tile > button:hover { background: #c9b5ff; color: #181329; }
+.contact-copy-status { color: #dbd1f3; }
+.contact-inner :focus-visible { outline-color: #c9b5ff; }
+
+/* Decorative forms remain within the continuous background. */
+.services::before, .portfolio::before, .production-section::before, .reviews-section::before {
+  content: ""; display: block; position: absolute; z-index: -1; pointer-events: none;
+  width: clamp(180px, 25vw, 370px); aspect-ratio: 1; height: auto; border-radius: 50%;
+  border: 1px solid rgba(179, 151, 255, .18);
+  background: radial-gradient(circle at 35% 35%, rgba(125, 102, 220, .08), transparent 66%);
+  box-shadow: 0 0 0 28px rgba(157, 131, 237, .025), 0 0 0 58px rgba(157, 131, 237, .018);
+  opacity: 1; animation: none; transform: none;
+}
+.services::before { top: 8%; right: 4%; }
+.portfolio::before { top: 13%; bottom: auto; left: 3%; }
+.production-section::before { top: 12%; right: 2%; }
+.reviews-section::before { top: 12%; left: 3%; }
+
+/* Keep the combined "All" gallery compact and consistent. */
+.portfolio-showcase { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px); }
+.portfolio-showcase .marquee-track > img, .portfolio-showcase .thumbnail-card { width: 100%; aspect-ratio: 16 / 9; }
+.thumbnail-image-link .thumbnail-watch { position: absolute; z-index: 4; top: 10px; right: 10px; display: inline-flex; align-items: center; padding: 6px 9px; border: 1px solid rgba(255,255,255,.24); border-radius: 999px; color: #fff; background: rgba(10,10,18,.82); font: 600 .68rem/1 Inter,sans-serif; pointer-events: none; }
+.thumbnail-card:hover .thumbnail-watch, .thumbnail-card:focus-within .thumbnail-watch { background: #4e358a; }
+@media (max-width: 1100px) { .portfolio-showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .portfolio-showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 380px) { .portfolio-showcase { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .header .profile-frame { width: 36px; height: 36px; }
+  .portfolio-tabs { width: 100%; gap: 4px; border-radius: 18px; }
+  .portfolio-tabs .tab-btn { padding: 9px 11px; font-size: .75rem; }
+  .stack-heading > p { margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .site-atmosphere::before { animation: none; } }

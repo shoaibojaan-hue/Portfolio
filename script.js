@@ -1,5 +1,20 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+    const copyDiscord = document.getElementById('copy-discord');
+    const discordStatus = document.getElementById('discord-copy-status');
+    if (copyDiscord && discordStatus) {
+        copyDiscord.addEventListener('click', async () => {
+            try {
+                if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
+                await navigator.clipboard.writeText(document.getElementById('discord-username').textContent.trim());
+                discordStatus.textContent = 'Discord username copied.';
+                copyDiscord.textContent = 'Copied';
+            } catch (_) {
+                discordStatus.textContent = 'Select and copy the username shown above.';
+            }
+        });
+    }
+
     // ============================================================
     // 1. MOBILE NAVBAR TOGGLE
     // ============================================================
@@ -9,13 +24,23 @@ document.addEventListener("DOMContentLoaded", () => {
     menuBtn.addEventListener('click', () => {
         navMenu.classList.toggle('active');
         menuBtn.classList.toggle('active');
+        menuBtn.setAttribute('aria-expanded', String(navMenu.classList.contains('active')));
     });
 
     document.querySelectorAll('.navbar a').forEach(link => {
         link.addEventListener('click', () => {
             navMenu.classList.remove('active');
             menuBtn.classList.remove('active');
+            menuBtn.setAttribute('aria-expanded', 'false');
         });
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+            navMenu.classList.remove('active');
+            menuBtn.classList.remove('active');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.focus();
+        }
     });
 
 
@@ -25,6 +50,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const sections = document.querySelectorAll("section[id]");
     const navLinks = document.querySelectorAll(".navbar a");
     const header = document.getElementById('header');
+    const readingProgress = document.querySelector('.reading-progress span');
+    let progressQueued = false;
+    const updateReadingProgress = () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        readingProgress.style.transform = `scaleX(${scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0})`;
+        progressQueued = false;
+    };
+    window.addEventListener('scroll', () => {
+        if (!progressQueued) {
+            progressQueued = true;
+            requestAnimationFrame(updateReadingProgress);
+        }
+    }, { passive: true });
+    window.addEventListener('resize', updateReadingProgress);
+    updateReadingProgress();
 
     window.addEventListener("scroll", () => {
         const scrollY = window.pageYOffset;
@@ -46,11 +86,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ============================================================
-    // 3. MARQUEE INFINITE CLONE
+    // 3. HERO THUMBNAIL WALL LOOP
     // ============================================================
-    document.querySelectorAll('.auto-clone').forEach(track => {
-        track.innerHTML += track.innerHTML;
-    });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.hero-thumbnail-track.auto-clone').forEach(track => {
+            const sequence = track.querySelector('.hero-thumbnail-sequence');
+            if (!sequence) return;
+
+            const duplicate = sequence.cloneNode(true);
+            duplicate.setAttribute('aria-hidden', 'true');
+            duplicate.querySelectorAll('img').forEach(image => {
+                image.loading = 'lazy';
+                image.fetchPriority = 'low';
+            });
+            track.appendChild(duplicate);
+            track.classList.add('is-looping');
+        });
+    }
 
 
     // ============================================================
@@ -109,17 +161,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const lbOverlay = document.getElementById('lightbox-overlay');
     const lbPrev = document.getElementById('lb-prev');
     const lbNext = document.getElementById('lb-next');
-    let currentImages = [], currentIndex = 0;
+    let currentImages = [], currentIndex = 0, lightboxTrigger = null;
 
     const openLightbox = (imgs, idx) => {
+        lightboxTrigger = document.activeElement;
         currentImages = imgs; currentIndex = idx;
         lbImg.src = currentImages[currentIndex];
         lightbox.classList.add('open');
         document.body.style.overflow = 'hidden';
+        lbClose.focus();
     };
     const closeLightbox = () => {
         lightbox.classList.remove('open');
         document.body.style.overflow = '';
+        if (lightboxTrigger) lightboxTrigger.focus();
         setTimeout(() => { lbImg.src = ''; }, 350);
     };
     const showPrev = () => {
@@ -143,12 +198,25 @@ document.addEventListener("DOMContentLoaded", () => {
         if (e.key === 'Escape') closeLightbox();
         if (e.key === 'ArrowLeft') showPrev();
         if (e.key === 'ArrowRight') showNext();
+        if (e.key === 'Tab') {
+            const controls = [lbClose, lbPrev, lbNext];
+            if (e.shiftKey && document.activeElement === controls[0]) { e.preventDefault(); controls[2].focus(); }
+            else if (!e.shiftKey && document.activeElement === controls[2]) { e.preventDefault(); controls[0].focus(); }
+        }
     });
 
     document.querySelectorAll('.tab-content').forEach(panel => {
         const items = panel.querySelectorAll('.grid-item');
         const images = Array.from(items).map(i => i.dataset.src);
-        items.forEach((item, idx) => item.addEventListener('click', () => openLightbox(images, idx)));
+        items.forEach((item, idx) => {
+            item.setAttribute('tabindex', '0');
+            item.setAttribute('role', 'button');
+            item.setAttribute('aria-label', `Open ${item.querySelector('img')?.alt || 'design'}`);
+            item.addEventListener('click', () => openLightbox(images, idx));
+            item.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(images, idx); }
+            });
+        });
     });
 
 
@@ -283,31 +351,19 @@ document.addEventListener("DOMContentLoaded", () => {
     // ============================================================
     // 9. SCROLL REVEAL
     // ============================================================
-    const revealEls = document.querySelectorAll(
-        '.service-card, .experience-card, .ab-card, .rate-card, .contact-card, .result-card, .section-header'
-    );
-
-    new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.animation = 'fadeInUp 0.65s ease both';
-                obs.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }).observe
-        ? (() => {
-            const obs = new IntersectionObserver((entries, o) => {
-                entries.forEach(e => {
-                    if (e.isIntersecting) { e.target.style.animation = 'fadeInUp 0.65s ease both'; o.unobserve(e.target); }
-                });
-            }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-            revealEls.forEach((el, i) => {
-                el.style.opacity = '0';
-                el.style.animationDelay = `${(i % 5) * 70}ms`;
-                obs.observe(el);
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.animate([
+                    { opacity: 0.65, transform: 'translateY(18px)' },
+                    { opacity: 1, transform: 'translateY(0)' }
+                ], { duration: 550, easing: 'cubic-bezier(.22,1,.36,1)' });
+                observer.unobserve(entry.target);
             });
-        })()
-        : revealEls.forEach(el => { el.style.opacity = '1'; });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.section-header, .service-item, .grid-item, .production-steps li, .readability-context').forEach(el => revealObserver.observe(el));
+    }
 
 
     // ============================================================
@@ -335,5 +391,459 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { threshold: 0.5 });
 
     document.querySelectorAll('.hero-stats .stat strong').forEach(el => counterObs.observe(el));
+
+    // ============================================================
+    // 11. CLIENT REVIEWS
+    // ============================================================
+    const reviewsMarquee = document.getElementById('reviews-marquee');
+    const reviewsTrack = document.getElementById('reviews-track');
+    if (reviewsMarquee) {
+        ['prev', 'next'].forEach(direction => {
+            document.getElementById(`reviews-${direction}`).addEventListener('click', () => {
+                reviewsMarquee.scrollBy({ left: (direction === 'next' ? 1 : -1) * reviewsMarquee.clientWidth * 0.8, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            });
+        });
+    }
+    if (reviewsMarquee && reviewsTrack && !reviewsMarquee.closest('[hidden]')) {
+        const loadJson = (path, message) => fetch(path).then(response => {
+            if (!response.ok) throw new Error(message);
+            return response.json();
+        });
+
+        Promise.all([
+            loadJson('data/reviews.json', 'Reviews data unavailable'),
+            loadJson('data/channels.json', 'Channels data unavailable').catch(() => [])
+        ])
+            .then(([reviews, channels]) => {
+                const channelsBySource = new Map(channels.map(channel => [channel.sourceLabel, channel]));
+                const reviewsGroup = document.createElement('div');
+                reviewsGroup.className = 'reviews-group';
+
+                reviews.forEach(review => {
+                    const card = document.createElement('article');
+                    card.className = 'review-card';
+                    if (review.rating === 5) {
+                        const verifiedRating = document.createElement('div');
+                        verifiedRating.className = 'review-rating-row';
+                        verifiedRating.setAttribute('aria-label', '5.0 out of 5');
+
+                        const stars = document.createElement('div');
+                        stars.className = 'review-stars';
+                        stars.setAttribute('aria-hidden', 'true');
+                        for (let starIndex = 0; starIndex < 5; starIndex += 1) {
+                            const star = document.createElement('i');
+                            star.className = 'fa-solid fa-star';
+                            stars.appendChild(star);
+                        }
+
+                        const rating = document.createElement('span');
+                        rating.className = 'review-rating';
+                        rating.textContent = '5.0 out of 5';
+                        verifiedRating.append(stars, rating);
+                        card.appendChild(verifiedRating);
+                    }
+
+                    const text = document.createElement('p');
+                    text.className = 'review-text';
+                    text.textContent = review.reviewText;
+                    card.appendChild(text);
+
+                    if (review.endorsed) {
+                        const endorsed = document.createElement('div');
+                        endorsed.className = 'review-endorsed';
+                        endorsed.textContent = 'Endorsed by client';
+                        card.appendChild(endorsed);
+                    }
+
+                    const channel = channelsBySource.get(review.associatedChannel);
+                    const reviewer = document.createElement('div');
+                    reviewer.className = 'reviewer';
+                    const avatarUrl = review.avatarUrl || channel?.avatarUrl;
+
+                    const appendReviewFallback = () => {
+                        const fallback = document.createElement('span');
+                        fallback.className = 'review-avatar review-avatar-fallback';
+                        fallback.setAttribute('role', 'img');
+                        fallback.setAttribute('aria-label', 'YouTube profile image unavailable');
+                        const icon = document.createElement('i');
+                        icon.className = 'fa-regular fa-image';
+                        icon.setAttribute('aria-hidden', 'true');
+                        fallback.appendChild(icon);
+                        reviewer.appendChild(fallback);
+                    };
+
+                    if (avatarUrl) {
+                        const avatar = document.createElement('img');
+                        avatar.className = 'review-avatar';
+                        avatar.src = avatarUrl;
+                        avatar.alt = `${channel.title || review.associatedChannel} YouTube profile`;
+                        avatar.width = 54;
+                        avatar.height = 54;
+                        avatar.loading = 'lazy';
+                        avatar.referrerPolicy = 'no-referrer';
+                        avatar.addEventListener('error', () => {
+                            const fallback = document.createElement('span');
+                            fallback.className = 'review-avatar review-avatar-fallback';
+                            fallback.setAttribute('role', 'img');
+                            fallback.setAttribute('aria-label', 'YouTube profile image unavailable');
+                            const icon = document.createElement('i');
+                            icon.className = 'fa-regular fa-image';
+                            icon.setAttribute('aria-hidden', 'true');
+                            fallback.appendChild(icon);
+                            avatar.replaceWith(fallback);
+                        }, { once: true });
+                        reviewer.appendChild(avatar);
+                    } else {
+                        appendReviewFallback();
+                    }
+
+                    const reviewerIdentity = document.createElement('div');
+                    const reviewerName = document.createElement('strong');
+                    reviewerName.className = 'reviewer-name';
+                    reviewerName.textContent = review.reviewerDisplayName || channel?.title || review.associatedChannel;
+                    const reviewerType = document.createElement('span');
+                    reviewerType.className = 'reviewer-type';
+                    reviewerType.textContent = review.platform || 'YouTube channel';
+                    reviewerIdentity.append(reviewerName, reviewerType);
+                    reviewer.appendChild(reviewerIdentity);
+                    const reviewFooter = document.createElement('div');
+                    reviewFooter.className = 'review-footer';
+                    reviewFooter.appendChild(reviewer);
+
+                    if (channel?.channelUrl) {
+                        const visitChannel = document.createElement('a');
+                        visitChannel.className = 'review-channel-link';
+                        visitChannel.href = channel.channelUrl;
+                        visitChannel.target = '_blank';
+                        visitChannel.rel = 'noopener noreferrer';
+                        visitChannel.setAttribute('aria-label', `Visit ${reviewerName.textContent} YouTube channel`);
+                        visitChannel.append(
+                            document.createTextNode('Visit Channel'),
+                            document.createTextNode(' ')
+                        );
+
+                        const externalIcon = document.createElement('i');
+                        externalIcon.className = 'fa-solid fa-arrow-up-right-from-square';
+                        externalIcon.setAttribute('aria-hidden', 'true');
+                        visitChannel.appendChild(externalIcon);
+                        reviewFooter.appendChild(visitChannel);
+                    }
+                    card.appendChild(reviewFooter);
+                    reviewsGroup.appendChild(card);
+                });
+
+                reviewsTrack.appendChild(reviewsGroup);
+
+                const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                reviewsMarquee.classList.add('reviews-marquee--manual');
+                const pauseButton = document.getElementById('reviews-pause');
+                let userPaused = reducedMotion;
+                let hovering = false;
+                let touching = false;
+                let visible = true;
+                let lastFrame = 0;
+                let reviewPosition = 0;
+                pauseButton.setAttribute('aria-pressed', String(userPaused));
+                pauseButton.setAttribute('aria-label', userPaused ? 'Play moving reviews' : 'Pause moving reviews');
+                pauseButton.textContent = userPaused ? '▶' : '❚❚';
+                pauseButton.addEventListener('click', () => {
+                    userPaused = !userPaused;
+                    pauseButton.setAttribute('aria-pressed', String(userPaused));
+                    pauseButton.setAttribute('aria-label', userPaused ? 'Play moving reviews' : 'Pause moving reviews');
+                    pauseButton.textContent = userPaused ? '▶' : '❚❚';
+                });
+                const duplicate = reviewsGroup.cloneNode(true);
+                duplicate.setAttribute('aria-hidden', 'true');
+                duplicate.querySelectorAll('a, button, [tabindex]').forEach(el => el.setAttribute('tabindex', '-1'));
+                reviewsTrack.appendChild(duplicate);
+                reviewsMarquee.addEventListener('mouseenter', () => { hovering = true; });
+                reviewsMarquee.addEventListener('mouseleave', () => { hovering = false; });
+                reviewsMarquee.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+                reviewsMarquee.addEventListener('touchend', () => { touching = false; }, { passive: true });
+                reviewsMarquee.addEventListener('touchcancel', () => { touching = false; }, { passive: true });
+                if ('IntersectionObserver' in window) {
+                    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }).observe(reviewsMarquee);
+                }
+                function moveReviews(time) {
+                    const elapsed = lastFrame ? Math.min(time - lastFrame, 50) : 0;
+                    lastFrame = time;
+                    if (!userPaused && !hovering && !touching && !document.hidden && visible && !document.getElementById('reviews').contains(document.activeElement)) {
+                        reviewPosition += elapsed * 0.025;
+                        if (reviewPosition >= reviewsGroup.offsetWidth) reviewPosition -= reviewsGroup.offsetWidth;
+                        reviewsMarquee.scrollLeft = reviewPosition;
+                    } else reviewPosition = reviewsMarquee.scrollLeft;
+                    requestAnimationFrame(moveReviews);
+                }
+                requestAnimationFrame(moveReviews);
+                const finePointer = window.matchMedia('(pointer: fine)').matches;
+                const autoMove = false; // The local draft rail is browsed manually.
+                if (!autoMove) reviewsMarquee.classList.add('reviews-marquee--manual');
+
+                if (autoMove) {
+                    const duplicateGroup = reviewsGroup.cloneNode(true);
+                    duplicateGroup.setAttribute('aria-hidden', 'true');
+                    duplicateGroup.inert = true;
+                    duplicateGroup.querySelectorAll('a, button, input, select, textarea, [tabindex]')
+                        .forEach(element => element.setAttribute('tabindex', '-1'));
+                    reviewsTrack.appendChild(duplicateGroup);
+
+                    reviewsMarquee.addEventListener('touchstart', () => {
+                        reviewsTrack.style.animationPlayState = 'paused';
+                    }, { passive: true });
+                    reviewsMarquee.addEventListener('touchend', () => {
+                        if (!document.hidden) reviewsTrack.style.removeProperty('animation-play-state');
+                    }, { passive: true });
+                    reviewsMarquee.addEventListener('touchcancel', () => {
+                        if (!document.hidden) reviewsTrack.style.removeProperty('animation-play-state');
+                    }, { passive: true });
+
+                    if (finePointer) {
+                        reviewsGroup.querySelectorAll('.review-card').forEach(card => {
+                            card.addEventListener('pointermove', event => {
+                                if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+                                const bounds = card.getBoundingClientRect();
+                                const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+                                const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+                                card.style.setProperty('--review-tilt-x', `${(0.5 - y) * 8}deg`);
+                                card.style.setProperty('--review-tilt-y', `${(x - 0.5) * 8}deg`);
+                                card.style.setProperty('--review-light-x', `${x * 100}%`);
+                                card.style.setProperty('--review-light-y', `${y * 100}%`);
+                            });
+                            card.addEventListener('pointerleave', () => {
+                                card.style.removeProperty('--review-tilt-x');
+                                card.style.removeProperty('--review-tilt-y');
+                                card.style.removeProperty('--review-light-x');
+                                card.style.removeProperty('--review-light-y');
+                            });
+                        });
+                    }
+
+                    document.addEventListener('visibilitychange', () => {
+                        if (document.hidden) reviewsTrack.style.animationPlayState = 'paused';
+                        else reviewsTrack.style.removeProperty('animation-play-state');
+                    });
+                }
+            })
+            .catch(() => {
+                const message = document.createElement('p');
+                message.className = 'review-status';
+                message.textContent = 'Reviews are currently unavailable.';
+                reviewsTrack.appendChild(message);
+            });
+    }
+
+
+    // ============================================================
+    // 13. THUMBNAIL COLLECTION CAROUSELS
+    // ============================================================
+    const thumbnailContainer = document.getElementById('thumbnail-collections');
+    if (thumbnailContainer) {
+        fetch('data/thumbnails.json')
+            .then(response => {
+                if (!response.ok) throw new Error('Thumbnail data unavailable');
+                return response.json();
+            })
+            .then(collections => {
+                const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const localArtwork = Array.from(thumbnailContainer.querySelectorAll('.marquee-track > img'));
+                const nonemptyCollections = collections.filter(collection => collection.items && collection.items.length);
+
+                nonemptyCollections.forEach((collection, collectionIndex) => {
+
+                    const card = document.createElement('article');
+                    card.className = 'thumbnail-card';
+
+                    const frame = document.createElement('a');
+                    frame.className = 'thumbnail-image-link';
+                    frame.target = '_blank';
+                    frame.rel = 'noopener noreferrer';
+
+                    const image = document.createElement('img');
+                    image.className = 'thumbnail-image';
+                    image.alt = 'YouTube video thumbnail';
+                    image.width = 1280;
+                    image.height = 720;
+                    image.loading = 'lazy';
+                    image.decoding = 'async';
+                    image.referrerPolicy = 'no-referrer';
+                    image.setAttribute('aria-hidden', 'true');
+                    frame.appendChild(image);
+                    const secondImage = image.cloneNode();
+                    frame.appendChild(secondImage);
+
+                    const failed = document.createElement('span');
+                    failed.className = 'thumbnail-failed';
+                    failed.textContent = 'Thumbnail unavailable';
+                    failed.hidden = true;
+                    frame.appendChild(failed);
+
+                    const watchCue = document.createElement('span');
+                    watchCue.className = 'thumbnail-watch';
+                    watchCue.textContent = 'YouTube ↗';
+                    watchCue.setAttribute('aria-hidden', 'true');
+                    watchCue.hidden = true;
+                    frame.appendChild(watchCue);
+
+                    const controls = document.createElement('div');
+                    controls.className = 'thumbnail-controls';
+
+                    const previous = document.createElement('button');
+                    previous.type = 'button';
+                    previous.className = 'thumbnail-nav thumbnail-prev';
+                    previous.setAttribute('aria-label', 'Previous thumbnail');
+                    previous.innerHTML = '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>';
+
+                    const position = document.createElement('span');
+                    position.className = 'thumbnail-position';
+                    position.setAttribute('aria-live', 'polite');
+
+                    const next = document.createElement('button');
+                    next.type = 'button';
+                    next.className = 'thumbnail-nav thumbnail-next';
+                    next.setAttribute('aria-label', 'Next thumbnail');
+                    next.innerHTML = '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
+
+                    controls.append(previous, position, next);
+                    card.append(frame, controls);
+                    const insertAfter = localArtwork[Math.floor(collectionIndex * localArtwork.length / nonemptyCollections.length)];
+                    if (insertAfter) insertAfter.after(card);
+                    else thumbnailContainer.appendChild(card);
+
+                    let index = 0;
+                    let timer = null;
+                    let paused = reducedMotion;
+                    let imageRequest = 0;
+                    let activeImage = null;
+
+                    const showItem = (nextIndex) => {
+                        const requestId = ++imageRequest;
+                        index = (nextIndex + collection.items.length) % collection.items.length;
+                        const item = collection.items[index];
+                        const imageSources = [...new Set([
+                            item.thumbnailUrl,
+                            item.remoteThumbnailUrl,
+                            `https://i.ytimg.com/vi/${item.videoId}/maxresdefault.jpg`,
+                            `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`,
+                            `https://i.ytimg.com/vi/${item.videoId}/mqdefault.jpg`
+                        ].filter(Boolean))];
+                        let sourceIndex = 0;
+
+                        const loader = new Image();
+                        loader.referrerPolicy = 'no-referrer';
+                        loader.onload = async () => {
+                            if (requestId !== imageRequest) return;
+                            const incoming = activeImage === image ? secondImage : image;
+                            incoming.src = loader.src;
+                            // The project's cached 480×360 YouTube images have 45px black bars
+                            // on each side of their 16:9 artwork. Trim only those bars in CSS.
+                            incoming.classList.toggle('has-letterbox',
+                                loader.naturalWidth === 480 && loader.naturalHeight === 360 &&
+                                /\/data\/youtube-thumbnails\//.test(new URL(loader.src, document.baseURI).pathname));
+                            if (incoming.decode) {
+                                try { await incoming.decode(); } catch (_) { /* Already loaded; display the available image. */ }
+                            }
+                            if (requestId !== imageRequest) return;
+                            failed.hidden = true;
+                            watchCue.hidden = false;
+                            frame.href = item.videoUrl;
+                            frame.setAttribute('aria-label', `Open YouTube video ${item.videoId} in a new tab`);
+                            position.textContent = `${index + 1} / ${collection.items.length}`;
+                            incoming.setAttribute('aria-hidden', 'false');
+                            const outgoing = activeImage;
+                            if (outgoing) outgoing.style.zIndex = '1';
+                            incoming.classList.remove('is-visible');
+                            incoming.style.zIndex = '2';
+                            // Keep the old artwork underneath until the incoming layer is fully visible.
+                            void incoming.offsetWidth;
+                            incoming.classList.add('is-visible');
+                            activeImage = incoming;
+                            if (outgoing) {
+                                outgoing.setAttribute('aria-hidden', 'true');
+                                window.setTimeout(() => {
+                                    if (activeImage !== outgoing) outgoing.classList.remove('is-visible');
+                                }, reducedMotion ? 0 : 700);
+                            }
+                        };
+                        const loadNextSource = () => {
+                            if (requestId !== imageRequest) return;
+                            if (sourceIndex >= imageSources.length) {
+                                if (!activeImage) failed.hidden = false;
+                                return;
+                            }
+                            loader.src = imageSources[sourceIndex++];
+                        };
+                        loader.onerror = () => {
+                            if (requestId !== imageRequest) return;
+                            loadNextSource();
+                        };
+                        loadNextSource();
+
+                        const nextItem = collection.items[(index + 1) % collection.items.length];
+                        const nextThumbnailUrl = nextItem.thumbnailUrl || nextItem.remoteThumbnailUrl;
+                        if (nextThumbnailUrl) {
+                            const preload = new Image();
+                            preload.src = nextThumbnailUrl;
+                        }
+                    };
+
+                    const stopTimer = () => {
+                        if (timer) {
+                            window.clearInterval(timer);
+                            timer = null;
+                        }
+                    };
+
+                    const startTimer = () => {
+                        stopTimer();
+                        if (paused || reducedMotion || document.hidden) return;
+                        timer = window.setInterval(() => showItem(index + 1), 5700 + (collectionIndex % 7) * 260);
+                    };
+
+                    const pause = () => {
+                        paused = true;
+                        stopTimer();
+                    };
+                    const resume = () => {
+                        paused = false;
+                        startTimer();
+                    };
+
+                    card.addEventListener('mouseenter', () => {
+                        card.classList.add('is-hovered');
+                        pause();
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.classList.remove('is-hovered');
+                        resume();
+                    });
+                    card.addEventListener('focusin', () => {
+                        card.classList.add('is-hovered');
+                        pause();
+                    });
+                    card.addEventListener('focusout', event => {
+                        if (!card.contains(event.relatedTarget)) {
+                            card.classList.remove('is-hovered');
+                            resume();
+                        }
+                    });
+                    previous.addEventListener('click', () => showItem(index - 1));
+                    next.addEventListener('click', () => showItem(index + 1));
+
+                    document.addEventListener('visibilitychange', () => {
+                        if (document.hidden) stopTimer();
+                        else if (!paused) startTimer();
+                    });
+
+                    showItem(0);
+                    startTimer();
+                });
+            })
+            .catch(() => {
+                const message = document.createElement('p');
+                message.className = 'thumbnail-status';
+                message.textContent = 'Thumbnail collections are currently unavailable.';
+                thumbnailContainer.appendChild(message);
+            });
+    }
 
 });

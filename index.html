@@ -4,20 +4,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shoaib Ahmed | YouTube Thumbnail Designer</title>
+  <title>Shoaib Ahmed | Graphic Designer &amp; YouTube Creative Partner</title>
   <meta name="description"
-    content="Professional YouTube Thumbnail Designer — High-CTR thumbnails for Documentary, Gardening, GeoPolitical, Tutorial & Psychology channels." />
+    content="Shoaib Ahmed is a graphic designer and YouTube creative partner creating thumbnails, visual stories and production workflows." />
 
   <link rel="icon" type="image/png" href="images/my-pic-round.png">
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="editorial.css" />
+  <link rel="stylesheet" href="visibility.css" />
+  <link rel="stylesheet" href="creative-stack.css" />
+  <link rel="stylesheet" href="site-theme.css" />
+  <link rel="stylesheet" href="liquid-glass.css" />
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 </head>
 
 <body>
+
+  <svg class="glass-filter-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="portfolio-glass-refract" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="3" result="noise"/><feGaussianBlur in="noise" stdDeviation="6" result="smoothNoise"/><feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+  <div class="site-atmosphere" aria-hidden="true"></div>
 
   <!-- ========== CUSTOM CURSOR ========== -->
   <div class="cursor-dot" id="cursor-dot"></div>
@@ -36,55 +44,112 @@
   </div>
 
   <!-- ========== HEADER ========== -->
-  <header class="header" id="header">
+  <header class="header glass-nav" id="header">
     <a href="#home" class="logo">
       <div class="profile-frame">
-        <img src="images/my-pic.jpg" alt="Shoaib Ahmed">
+        <img src="images/my-pic.jpg" alt="">
       </div>
       <span>Shoaib Ahmed</span>
     </a>
 
-    <div class="menu-icon" id="menu-icon">
+    <button class="menu-icon" id="menu-icon" type="button" aria-label="Toggle navigation" aria-controls="navbar" aria-expanded="false">
       <span></span><span></span><span></span>
-    </div>
+    </button>
 
     <nav class="navbar" id="navbar">
       <a href="#home" class="active">Home</a>
       <a href="#services">Services</a>
       <a href="#portfolio">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact">Contact</a>
+      <a href="#reviews" id="reviews-nav">Reviews</a>
+      <a href="#experience">About</a>
+      <a href="#contact" class="nav-hire">Hire Me</a>
     </nav>
   </header>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
 
 
   <!-- ========== HERO ========== -->
   <section id="home" class="hero">
-    <div class="hero-content">
-      <div class="hero-badge"><span class="badge-dot"></span> Available for Projects</div>
-      <h1>High-Converting <br><span class="gradient-text">YouTube Thumbnails</span></h1>
-      <h3>I Help Creators Get More Clicks &amp; Views</h3>
-      <p>
-        I design professional thumbnails and visuals that increase CTR,
-        build strong branding, and make your videos stand out.
-      </p>
-      <div class="hero-stats">
-        <div class="stat"><strong>100+</strong><span>Thumbnails</span></div>
-        <div class="stat-divider"></div>
-        <div class="stat"><strong>+40%</strong><span>Avg CTR Lift</span></div>
-        <div class="stat-divider"></div>
-        <div class="stat"><strong>10</strong><span>Niches</span></div>
+    <div class="hero-thumbnail-collage" aria-hidden="true">
+      <div class="hero-thumbnail-row">
+        <div class="hero-thumbnail-track auto-clone">
+          <div class="hero-thumbnail-sequence">
+            <img class="hero-thumbnail hero-thumbnail--wide" src="Documentary Thumbnails/Doc Thumbnail (1).jpg" alt="" width="320" height="180" loading="eager" decoding="async">
+            <img class="hero-thumbnail" src="psychological Thumbnail/psy Thumbnail (3).jpg" alt="" width="260" height="146" loading="eager" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--narrow" src="Gardening Thumbnail/Green Thumbnail (5).jpg" alt="" width="210" height="118" loading="eager" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--wide" src="GeoPolitical Thumbnails/Geo Thumbnail (2).jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <img class="hero-thumbnail" src="Tutorial Thumbnails/Tutor Thumbnail (7).jpg" alt="" width="260" height="146" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--narrow" src="Documentary Thumbnails/Doc Thumbnail (8).jpg" alt="" width="210" height="118" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--wide" src="Gardening Thumbnail/Green Thumbnail (9).jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <img class="hero-thumbnail" src="psychological Thumbnail/psy Thumbnail (6).jpg" alt="" width="260" height="146" loading="lazy" decoding="async">
+          </div>
+        </div>
       </div>
+      <div class="hero-thumbnail-row hero-thumbnail-row--reverse">
+        <div class="hero-thumbnail-track auto-clone">
+          <div class="hero-thumbnail-sequence">
+            <img class="hero-thumbnail" src="GeoPolitical Thumbnails/Geo Thumbnail (7).jpg" alt="" width="260" height="146" loading="eager" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--wide" src="Tutorial Thumbnails/Tutor Thumbnail (12).jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--narrow" src="Gardening Thumbnail/Green Thumbnail (2).jpg" alt="" width="210" height="118" loading="lazy" decoding="async">
+            <img class="hero-thumbnail" src="Documentary Thumbnails/Doc Thumbnail (5).jpg" alt="" width="260" height="146" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--wide" src="Tutorial Thumbnails/Tutor Thumbnail (2).jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <img class="hero-thumbnail" src="Gardening Thumbnail/Green Thumbnail (7).jpg" alt="" width="260" height="146" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--narrow" src="GeoPolitical Thumbnails/Geo Thumbnail (4).jpg" alt="" width="210" height="118" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--wide" src="Documentary Thumbnails/Doc Thumbnail (6).jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="hero-thumbnail-row">
+        <div class="hero-thumbnail-track auto-clone">
+          <div class="hero-thumbnail-sequence">
+            <img class="hero-thumbnail hero-thumbnail--narrow" src="psychological Thumbnail/psy Thumbnail (8).jpg" alt="" width="210" height="118" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--wide" src="Tutorial Thumbnails/Tutor Thumbnail (15).jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <img class="hero-thumbnail" src="Gardening Thumbnail/Green Thumbnail (11).jpg" alt="" width="260" height="146" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--narrow" src="Documentary Thumbnails/Doc Thumbnail (3).jpg" alt="" width="210" height="118" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--wide" src="GeoPolitical Thumbnails/Geo Thumbnail (9).jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <img class="hero-thumbnail" src="psychological Thumbnail/psy Thumbnail (1).jpg" alt="" width="260" height="146" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--narrow" src="Tutorial Thumbnails/Tutor Thumbnail (9).jpg" alt="" width="210" height="118" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--wide" src="Gardening Thumbnail/Green Thumbnail (4).jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="hero-thumbnail-row hero-thumbnail-row--reverse">
+        <div class="hero-thumbnail-track auto-clone">
+          <div class="hero-thumbnail-sequence">
+            <img class="hero-thumbnail hero-thumbnail--wide" src="psychological Thumbnail/psy Thumbnail (10).jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <img class="hero-thumbnail" src="Tutorial Thumbnails/Tutor Thumbnail (4).jpg" alt="" width="260" height="146" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--narrow" src="Documentary Thumbnails/Doc Thumbnail (9).jpg" alt="" width="210" height="118" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--wide" src="Gardening Thumbnail/Green Thumbnail (1).jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <img class="hero-thumbnail" src="GeoPolitical Thumbnails/Geo Thumbnail (6).jpg" alt="" width="260" height="146" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--narrow" src="psychological Thumbnail/psy Thumbnail (5).jpg" alt="" width="210" height="118" loading="lazy" decoding="async">
+            <img class="hero-thumbnail hero-thumbnail--wide" src="Tutorial Thumbnails/Tutor Thumbnail (17).jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <img class="hero-thumbnail" src="Gardening Thumbnail/Green Thumbnail (8).jpg" alt="" width="260" height="146" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">Independent graphic designer / Visual storytelling</div>
+      <h1>Make them<br><span class="hero-title-accent">look.</span></h1>
+      <p>
+        I design visuals that make people stop scrolling and help creators and teams keep YouTube production moving.
+      </p>
+      <ul class="hero-services" aria-label="Services">
+        <li><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>Graphic Design</li>
+        <li><i class="fa-regular fa-images" aria-hidden="true"></i>Thumbnails &amp; Visuals</li>
+        <li><i class="fa-solid fa-clapperboard" aria-hidden="true"></i>Channel Management</li>
+        <li><i class="fa-solid fa-list-check" aria-hidden="true"></i>Production &amp; Team Operations</li>
+      </ul>
       <div class="hero-btns">
-        <a href="#portfolio" class="btn">View My Work <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="#contact" class="btn-outline">Hire Me</a>
+        <a href="#portfolio" class="btn">View My Work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="#contact" class="btn-outline glass-control">Get in Touch</a>
       </div>
     </div>
 
     <div class="hero-image">
       <div class="hero-image-glow"></div>
-      <img src="images/pprofilee.png" alt="Shoaib Designer">
+      <img src="images/pprofilee.png" alt="Shoaib Ahmed working at his laptop">
     </div>
     <div class="hero-scroll-hint">
       <span>Scroll</span>
@@ -92,43 +157,142 @@
     </div>
   </section>
 
-
   <!-- ========== SERVICES ========== -->
   <section id="services" class="services">
-    <div class="section-header">
-      <span class="section-tag">What I Do</span>
-      <h2 class="section-title">What I Offer</h2>
-      <p class="section-subtitle">Tailored visual solutions to elevate your digital presence</p>
+    <div class="section-header services-heading">
+      <p class="services-eyebrow">What I Do</p>
+      <h2 class="services-title">
+        <span>Ideas into visuals.</span>
+        <span>Visuals into <em>impact.</em></span>
+      </h2>
     </div>
 
     <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon-wrap">
-          <div class="service-icon">🎬</div>
+      <details class="service-item service-item--primary" name="service">
+        <summary class="service-toggle">
+          <span class="service-number">01</span>
+          <span class="service-copy">
+            <span class="service-title">
+              <span>Graphic Design</span>
+              <i class="service-icon fa-solid fa-pen-nib" aria-hidden="true"></i>
+            </span>
+            <span class="service-summary">Distinctive visuals for brands, campaigns and digital platforms.</span>
+          </span>
+          <i class="service-arrow fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </summary>
+        <div class="service-details">
+          <ul class="service-capabilities" aria-label="Graphic design capabilities">
+            <li>Social graphics</li>
+            <li>Promotional design</li>
+            <li>Brand assets</li>
+          </ul>
         </div>
-        <h3>YouTube Thumbnails</h3>
-        <p>High-CTR thumbnails designed with psychological triggers to maximize clicks and views.</p>
-        <div class="card-shine"></div>
-      </div>
+      </details>
 
-      <div class="service-card featured">
-        <div class="featured-badge">Most Popular</div>
-        <div class="service-icon-wrap">
-          <div class="service-icon">🎨</div>
+      <details class="service-item service-item--primary" name="service">
+        <summary class="service-toggle">
+          <span class="service-number">02</span>
+          <span class="service-copy">
+            <span class="service-title">
+              <span>YouTube Thumbnail Design</span>
+              <i class="service-icon fa-solid fa-images" aria-hidden="true"></i>
+            </span>
+            <span class="service-summary">Story-led thumbnails designed to earn the pause.</span>
+          </span>
+          <i class="service-arrow fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </summary>
+        <div class="service-details">
+          <ul class="service-capabilities" aria-label="Thumbnail design capabilities">
+            <li>Thumbnail concepts</li>
+            <li>Visual storytelling</li>
+            <li>Reference research</li>
+          </ul>
         </div>
-        <h3>Channel Branding</h3>
-        <p>Strategic visual identity including banners and logos to build a recognizable brand.</p>
-        <div class="card-shine"></div>
-      </div>
+      </details>
 
-      <div class="service-card">
-        <div class="service-icon-wrap">
-          <div class="service-icon">💎</div>
+      <details class="service-item service-item--supporting" name="service">
+        <summary class="service-toggle">
+          <span class="service-number">03</span>
+          <span class="service-copy">
+            <span class="service-title">
+              <span>Photoshop &amp; Retouching</span>
+              <i class="service-icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+            </span>
+            <span class="service-summary">Careful compositing and polish, down to the last pixel.</span>
+          </span>
+          <i class="service-arrow fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </summary>
+        <div class="service-details">
+          <ul class="service-capabilities" aria-label="Retouching capabilities">
+            <li>Compositing</li>
+            <li>Character retouching</li>
+            <li>Colour correction</li>
+          </ul>
         </div>
-        <h3>Premium Graphics</h3>
-        <p>High-end social media assets and promotional visuals for professional creators.</p>
-        <div class="card-shine"></div>
-      </div>
+      </details>
+
+      <details class="service-item service-item--supporting" name="service">
+        <summary class="service-toggle">
+          <span class="service-number">04</span>
+          <span class="service-copy">
+            <span class="service-title">
+              <span>YouTube Channel Management</span>
+              <i class="service-icon fa-solid fa-list-check" aria-hidden="true"></i>
+            </span>
+            <span class="service-summary">Publishing, assets and channel workflows kept on track.</span>
+          </span>
+          <i class="service-arrow fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </summary>
+        <div class="service-details">
+          <ul class="service-capabilities" aria-label="Channel management capabilities">
+            <li>Publishing</li>
+            <li>Scheduling</li>
+            <li>Metadata</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="service-item service-item--supporting" name="service">
+        <summary class="service-toggle">
+          <span class="service-number">05</span>
+          <span class="service-copy">
+            <span class="service-title">
+              <span>Production Management</span>
+              <i class="service-icon fa-solid fa-diagram-project" aria-hidden="true"></i>
+            </span>
+            <span class="service-summary">Clear systems for creative teams working across channels.</span>
+          </span>
+          <i class="service-arrow fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </summary>
+        <div class="service-details">
+          <ul class="service-capabilities" aria-label="Production management capabilities">
+            <li>Team coordination</li>
+            <li>Production tracking</li>
+            <li>Trello and Asana</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="service-item service-item--supporting" name="service">
+        <summary class="service-toggle">
+          <span class="service-number">06</span>
+          <span class="service-copy">
+            <span class="service-title">
+              <span>AI Creative Workflows</span>
+              <i class="service-icon fa-solid fa-robot" aria-hidden="true"></i>
+            </span>
+            <span class="service-summary">AI-assisted exploration, guided by human creative judgement.</span>
+          </span>
+          <i class="service-arrow fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </summary>
+        <div class="service-details">
+          <ul class="service-capabilities" aria-label="AI creative workflow capabilities">
+            <li>Prompting</li>
+            <li>Concept development</li>
+            <li>Visual research</li>
+          </ul>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -136,13 +300,13 @@
   <!-- ========== PORTFOLIO ========== -->
   <section id="portfolio" class="portfolio">
     <div class="section-header">
-      <span class="section-tag">My Work</span>
-      <h2 class="section-title">Recent Work</h2>
-      <p class="section-subtitle">Premium thumbnails crafted for high-performance channels</p>
+      <span class="section-tag">The visual index / Selected work</span>
+      <h2 class="section-title">A good story<br>starts with a look.</h2>
+      <p class="section-subtitle">A selection of visuals for creators, stories and ideas.</p>
     </div>
 
     <!-- CATEGORY TABS -->
-    <div class="portfolio-tabs" id="portfolio-tabs">
+    <div class="portfolio-tabs glass-pills" id="portfolio-tabs">
       <!-- Liquid sliding pill -->
       <div class="tab-slider" id="tab-slider"></div>
       <button class="tab-btn active" data-tab="all">
@@ -165,13 +329,13 @@
       </button>
     </div>
 
-    <!-- ALL TAB: Marquee Showcase — 4 shuffled rows -->
+    <!-- ALL TAB: Static thumbnail gallery -->
     <div class="tab-content active" id="tab-all">
-      <div class="portfolio-showcase">
+      <div class="portfolio-showcase" id="thumbnail-collections">
 
-        <!-- ROW 1 → : Doc · Psy · Green · Geo · Tutor · mixed -->
+        <!-- ROW 1 -->
         <div class="marquee-row">
-          <div class="marquee-track auto-clone" id="row1">
+          <div class="marquee-track" id="row1">
             <img src="Documentary Thumbnails/Doc Thumbnail (1).jpg" alt="Documentary">
             <img src="psychological Thumbnail/psy Thumbnail (3).jpg" alt="Psychology">
             <img src="Gardening Thumbnail/Green Thumbnail (5).jpg" alt="Gardening">
@@ -187,9 +351,9 @@
           </div>
         </div>
 
-        <!-- ROW 2 ← reverse : Tutor · Green · Geo · Doc · Psy · mixed -->
+        <!-- ROW 2 -->
         <div class="marquee-row reverse">
-          <div class="marquee-track auto-clone" id="row2">
+          <div class="marquee-track" id="row2">
             <img src="Tutorial Thumbnails/Tutor Thumbnail (2).jpg" alt="Tutorial">
             <img src="Gardening Thumbnail/Green Thumbnail (7).jpg" alt="Gardening">
             <img src="GeoPolitical Thumbnails/Geo Thumbnail (4).jpg" alt="GeoPolitical">
@@ -205,9 +369,9 @@
           </div>
         </div>
 
-        <!-- ROW 3 → : Psy · Tutor · Doc · Green · Geo · mixed -->
+        <!-- ROW 3 -->
         <div class="marquee-row">
-          <div class="marquee-track auto-clone" id="row3">
+          <div class="marquee-track" id="row3">
             <img src="psychological Thumbnail/psy Thumbnail (10).jpg" alt="Psychology">
             <img src="Tutorial Thumbnails/Tutor Thumbnail (4).jpg" alt="Tutorial">
             <img src="Documentary Thumbnails/Doc Thumbnail (9).jpg" alt="Documentary">
@@ -223,9 +387,9 @@
           </div>
         </div>
 
-        <!-- ROW 4 ← reverse : Geo · Doc · Psy · Tutor · Green · mixed -->
+        <!-- ROW 4 -->
         <div class="marquee-row reverse">
-          <div class="marquee-track auto-clone" id="row4">
+          <div class="marquee-track" id="row4">
             <img src="GeoPolitical Thumbnails/Geo Thumbnail (3).jpg" alt="GeoPolitical">
             <img src="Documentary Thumbnails/Doc Thumbnail (10).jpg" alt="Documentary">
             <img src="psychological Thumbnail/psy Thumbnail (2).jpg" alt="Psychology">
@@ -503,15 +667,71 @@
     </div>
   </section>
 
+  <section id="mobile-readability" class="visibility-section" aria-labelledby="visibility-title">
+    <div class="visibility-inner">
+      <div class="visibility-heading">
+        <span class="section-tag">The visibility test</span>
+        <h2 id="visibility-title">Looks good big.<br><span>Hits different small.</span></h2>
+        <p>A great thumbnail doesn't need a big screen to make an impact. Try it yourself.</p>
+      </div>
+      <div class="visibility-toolbar">
+        <div class="visibility-choices" role="group" aria-label="Choose a thumbnail">
+          <button type="button" class="visibility-choice is-active" aria-pressed="true" aria-label="Choose Hidden Burden design" data-choice="0"><img src="Documentary Thumbnails/Doc Thumbnail (7).jpg" alt="" width="160" height="90"></button>
+          <button type="button" class="visibility-choice" aria-pressed="false" aria-label="Choose Enough design" data-choice="1"><img src="psychological Thumbnail/psy Thumbnail (1).jpg" alt="" width="160" height="90" loading="lazy"></button>
+          <button type="button" class="visibility-choice" aria-pressed="false" aria-label="Choose Trade Backfired design" data-choice="2"><img src="GeoPolitical Thumbnails/Geo Thumbnail (4).jpg" alt="" width="160" height="90" loading="lazy"></button>
+        </div>
+        <div class="visibility-modes" role="group" aria-label="Choose preview mode">
+          <button type="button" class="is-active" data-mode="compare" aria-pressed="true">Compare</button>
+          <button type="button" data-mode="desktop" aria-pressed="false">Desktop</button>
+          <button type="button" data-mode="mobile" aria-pressed="false">Mobile</button>
+        </div>
+      </div>
+      <div class="visibility-devices" data-view="compare">
+        <div class="device-column laptop-column">
+          <div class="device-heading"><h3><i class="fa-solid fa-laptop" aria-hidden="true"></i> Desktop feed</h3><span id="desktop-measured">—</span></div>
+          <div class="laptop" aria-label="Illustrative desktop video feed">
+            <div class="laptop-screen"><span class="laptop-camera" aria-hidden="true"></span>
+              <div class="feed-interface desktop-feed">
+                <div class="feed-top"><span class="feed-brand"><span class="feed-play">▶</span> Video feed</span><span class="feed-search">Search videos</span><span class="feed-avatar" aria-hidden="true"></span></div>
+                <div class="feed-content"><p class="feed-label">Recommended</p><div class="feed-grid" id="desktop-feed-grid">
+                  <article class="feed-card is-selected" data-design="0"><img src="Documentary Thumbnails/Doc Thumbnail (7).jpg" alt="Hidden Burden thumbnail" width="1280" height="720"><span>Example video</span><div class="feed-rule"></div></article>
+                  <article class="feed-card" data-design="1"><img src="psychological Thumbnail/psy Thumbnail (1).jpg" alt="Enough thumbnail" width="1280" height="720" loading="lazy"><span>Example video</span><div class="feed-rule"></div></article>
+                  <article class="feed-card" data-design="2"><img src="GeoPolitical Thumbnails/Geo Thumbnail (4).jpg" alt="Trade Backfired thumbnail" width="1280" height="720" loading="lazy"><span>Example video</span><div class="feed-rule"></div></article>
+                </div></div>
+              </div>
+            </div><div class="laptop-base" aria-hidden="true"></div>
+          </div>
+          <div class="size-control" data-control="desktop"><div class="size-control-head"><label for="desktop-size">Thumbnail width</label><button type="button" data-reset="desktop">Reset</button></div><div class="size-control-row"><button type="button" data-step="-1" aria-label="Decrease desktop thumbnail width">−</button><input id="desktop-size" type="range" min="120" max="400" step="10" value="320" aria-describedby="desktop-measured"><button type="button" data-step="1" aria-label="Increase desktop thumbnail width">+</button></div><div class="size-limits"><span>120 px</span><span>400 px</span></div></div>
+        </div>
+        <div class="device-column phone-column">
+          <div class="device-heading"><h3><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Mobile feed</h3><span id="mobile-measured">—</span></div>
+          <div class="phone-stage"><div class="phone" aria-label="Illustrative mobile video feed"><span class="phone-button phone-button-one" aria-hidden="true"></span><span class="phone-button phone-button-two" aria-hidden="true"></span>
+            <div class="phone-screen"><div class="phone-status" aria-hidden="true"><span>9:41</span><span class="phone-island"></span><span>▮ ▰</span></div>
+              <div class="feed-interface phone-feed"><div class="feed-top"><span class="feed-brand"><span class="feed-play">▶</span> Video feed</span><span class="feed-avatar" aria-hidden="true"></span></div>
+                <div class="phone-feed-scroll" tabindex="0" aria-label="Scrollable mobile video feed"><p class="feed-label">Recommended</p><div id="mobile-feed-grid" class="phone-feed-grid">
+                  <article class="feed-card is-selected" data-design="0"><img src="Documentary Thumbnails/Doc Thumbnail (7).jpg" alt="Hidden Burden thumbnail" width="1280" height="720"><span>Example video</span><div class="feed-rule"></div></article>
+                  <article class="feed-card" data-design="1"><img src="psychological Thumbnail/psy Thumbnail (1).jpg" alt="Enough thumbnail" width="1280" height="720" loading="lazy"><span>Example video</span><div class="feed-rule"></div></article>
+                  <article class="feed-card" data-design="2"><img src="GeoPolitical Thumbnails/Geo Thumbnail (4).jpg" alt="Trade Backfired thumbnail" width="1280" height="720" loading="lazy"><span>Example video</span><div class="feed-rule"></div></article>
+                </div></div>
+              </div><span class="phone-home" aria-hidden="true"></span>
+            </div>
+          </div></div>
+          <div class="size-control" data-control="mobile"><div class="size-control-head"><label for="mobile-size">Phone preview width</label><button type="button" data-reset="mobile">Reset</button></div><div class="size-control-row"><button type="button" data-step="-1" aria-label="Decrease phone preview width">−</button><input id="mobile-size" type="range" min="180" max="360" step="10" value="240" aria-describedby="mobile-measured"><button type="button" data-step="1" aria-label="Increase phone preview width">+</button></div><div class="size-limits"><span>180 px</span><span>360 px</span></div></div>
+        </div>
+      </div>
+      <p class="visibility-note">Illustrative feed previews · Sizes reflect the space available on your screen.</p>
+    </div>
+  </section>
+
 
   <!-- ========== LIGHTBOX ========== -->
-  <div class="lightbox" id="lightbox">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Design preview">
     <div class="lightbox-overlay" id="lightbox-overlay"></div>
     <div class="lightbox-content">
-      <button class="lightbox-close" id="lightbox-close"><i class="fa-solid fa-xmark"></i></button>
-      <button class="lightbox-nav prev" id="lb-prev"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button>
+      <button class="lightbox-nav prev" id="lb-prev" aria-label="Previous design"><i class="fa-solid fa-chevron-left"></i></button>
       <img src="" alt="Preview" id="lightbox-img">
-      <button class="lightbox-nav next" id="lb-next"><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="lightbox-nav next" id="lb-next" aria-label="Next design"><i class="fa-solid fa-chevron-right"></i></button>
     </div>
   </div>
 
@@ -520,9 +740,8 @@
   <section id="ab-testing" class="ab-testing">
     <div class="section-header">
       <span class="section-tag">Testing</span>
-      <h2 class="section-title">A/B Test Support</h2>
-      <p class="section-subtitle">I help creators test multiple thumbnail versions to find what actually gets more
-        clicks.</p>
+      <h2 class="section-title">Concept exploration</h2>
+      <p class="section-subtitle">Different visual directions, explored before publishing.</p>
     </div>
 
     <div class="ab-grid">
@@ -530,11 +749,11 @@
         <div class="ab-label">Version A</div>
         <img src="images/testthumb1.jpg" alt="A/B Test Thumbnail 1">
         <h3>Primary Concept</h3>
-        <p>Primary concept testing for CTR improvement.</p>
+        <p>A starting direction.</p>
       </div>
 
       <div class="ab-card winner">
-        <div class="ab-label winner-label">Version B <span class="win-badge">Winner ✓</span></div>
+        <div class="ab-label">Version B</div>
         <img src="images/testthumb2.jpg" alt="A/B Test Thumbnail 2">
         <h3>Alternative Layout</h3>
         <p>Alternative layout and emotional trigger test.</p>
@@ -550,35 +769,12 @@
   </section>
 
 
-  <!-- ========== MOBILE READABILITY ========== -->
-  <section id="mobile-readability" class="mobile-readability">
-    <div class="section-header">
-      <span class="section-tag">Design Philosophy</span>
-      <h2 class="section-title">Mobile-First Thumbnail Readability</h2>
-      <p class="section-subtitle">Most YouTube views come from mobile devices. I design thumbnails that stay clear,
-        readable, and attention-grabbing even at very small sizes.</p>
-    </div>
-
-    <div class="readability-flex">
-      <div class="readability-item laptop-container">
-        <img src="images/laptop.png" alt="YouTube Thumbnail on Laptop Interface">
-        <img src="images/photoshop-icon.png" alt="Photoshop Icon" class="icon-laptop">
-      </div>
-
-      <div class="readability-item mobile-container">
-        <img src="images/mobile.png" alt="Thumbnail visibility on mobile feed">
-        <img src="images/youtube-icon.png" alt="YouTube Icon" class="icon-mobile">
-      </div>
-    </div>
-  </section>
-
-
   <!-- ========== RESULTS ========== -->
   <section id="results" class="results">
     <div class="section-header">
       <span class="section-tag">Impact</span>
-      <h2 class="section-title">Results for Clients</h2>
-      <p class="section-subtitle">Real growth and visual impact delivered through strategic design</p>
+      <h2 class="section-title">The details make the difference.</h2>
+      <p class="section-subtitle">Character retouching and compositing.</p>
     </div>
 
     <div class="results-container">
@@ -595,7 +791,7 @@
         </div>
       </div>
 
-      <div class="results-row-bottom">
+      <div class="results-row-bottom" hidden>
         <div class="result-card stat-card">
           <div class="stat-icon">📈</div>
           <div class="glow-number">+40% CTR</div>
@@ -616,12 +812,80 @@
   </section>
 
 
+  <section class="production-section" aria-labelledby="production-title">
+    <div class="production-heading">
+      <p class="editorial-label">Production management</p>
+      <h2 id="production-title">From brief to publish.</h2>
+      <p>Clear hand-offs, thoughtful review and organised schedules keep creative teams moving.</p>
+    </div>
+    <ol class="production-steps" aria-label="Illustrative production workflow">
+      <li>Brief</li><li>Assign</li><li>Design / edit</li><li>Review</li><li>Approve</li><li>Schedule</li><li>Publish</li>
+    </ol>
+    <p class="production-note">An illustrative workflow, supported by Trello and Asana for task tracking, deadlines and feedback.</p>
+  </section>
+  <section class="creative-stack" id="creative-stack" aria-labelledby="stack-title">
+    <div class="stack-inner">
+      <div class="stack-heading"><div><p class="stack-eyebrow">My creative stack</p><h2 id="stack-title">Pixels, prompts<br><span>&amp; production.</span></h2></div><p>From the first idea<br>to the final upload.</p></div>
+      <div class="stack-layout">
+        <article class="stack-studio stack-panel">
+          <div class="stack-panel-top"><div><span class="stack-kicker">Design studio</span><h3>Made by hand.<br>Down to the pixel.</h3></div><div class="stack-brand-pair"><img src="assets/brand/vendor-icons/devicon-photoshop-original.svg" alt="Adobe Photoshop" width="45" height="45"><img src="assets/brand/vendor-icons/devicon-illustrator-original.svg" alt="Adobe Illustrator" width="34" height="34"></div></div>
+          <div class="studio-canvas"><img src="Documentary Thumbnails/Doc Thumbnail (7).jpg" alt="Original thumbnail design featured in the design workspace" width="1920" height="1080" loading="lazy"><div class="studio-guides" aria-hidden="true"><span></span><span></span><span></span><span></span></div><span class="studio-canvas-label">Composition / original artwork</span></div>
+          <div class="studio-bottom"><p>Photoshop first. Ideas, compositing, retouching.</p><label><input type="checkbox" id="stack-guides" checked> <span>Composition guides</span></label></div>
+        </article>
+        <article class="stack-ai stack-panel">
+          <div><span class="stack-kicker">AI & creative workflows</span><h3>Ideas in motion.</h3><p>Explore quickly. Finish with intention.</p></div>
+          <div class="stack-orbit" aria-label="AI tools. Drag a tool and release it, or select it to read its role.">
+            <button type="button" class="stack-orbit-item orbit-one" data-role="Explore ideas and refine prompts with ChatGPT."><img src="assets/brand/openai-blossom.svg" alt="" width="25" height="25"><span class="stack-wordmark">ChatGPT</span></button>
+            <button type="button" class="stack-orbit-item orbit-two" data-role="Explore references and ideas with Google Gemini."><img src="assets/brand/vendor-icons/simple-googlegemini-8E75B2.svg" alt="" width="25" height="25"><span>Gemini</span></button>
+            <button type="button" class="stack-orbit-item orbit-three" data-role="Develop concepts and work through ideas with Claude."><img src="assets/brand/vendor-icons/simple-claude-D97757.svg" alt="" width="25" height="25"><span>Claude</span></button>
+            <button type="button" class="stack-orbit-item orbit-four" data-role="Explore visual directions with Leonardo AI."><img src="assets/brand/leonardo-ai.jpg" alt="" width="25" height="25"><span class="stack-wordmark">Leonardo AI</span></button>
+          </div>
+          <div class="stack-flow" aria-label="Creative process"><span>Idea</span><i></i><span>Prompt</span><i></i><span>Image</span><i></i><span>Finish</span></div>
+          <p id="stack-ai-status" class="stack-ai-status" aria-live="polite">Drag a tool. Let it find its way back.</p>
+        </article>
+        <article class="stack-production stack-panel">
+          <div class="production-panel-heading"><div><span class="stack-kicker">Production management</span><h3>From brief to publish.</h3><p>Move a task through the workflow. This board is a demonstration.</p></div><div class="stack-brand-line"><img src="assets/brand/vendor-icons/simple-trello-579DFF.svg" alt="Trello" width="25" height="25"><img src="assets/brand/vendor-icons/simple-asana-F06A6A.svg" alt="Asana" width="25" height="25"><img src="assets/brand/vendor-icons/simple-notion-FFFFFF.svg" alt="Notion" width="25" height="25"></div></div>
+          <div class="demo-board" aria-label="Example production workflow">
+            <div class="board-lane" data-stage="todo"><h4>To do</h4><div class="board-tasks"><div class="board-task" draggable="true"><span>Thumbnail design</span><label class="sr-only" for="task-1">Move thumbnail design to</label><select id="task-1" aria-label="Move thumbnail design to"><option value="todo">To do</option><option value="progress">In progress</option><option value="review">Review</option><option value="delivered">Delivered</option></select></div><div class="board-task" draggable="true"><span>Script review</span><label class="sr-only" for="task-2">Move script review to</label><select id="task-2" aria-label="Move script review to"><option value="todo">To do</option><option value="progress">In progress</option><option value="review">Review</option><option value="delivered">Delivered</option></select></div></div></div>
+            <div class="board-lane" data-stage="progress"><h4>In progress</h4><div class="board-tasks"><div class="board-task" draggable="true"><span>Video editing</span><label class="sr-only" for="task-3">Move video editing to</label><select id="task-3" aria-label="Move video editing to"><option value="todo">To do</option><option value="progress" selected>In progress</option><option value="review">Review</option><option value="delivered">Delivered</option></select></div></div></div>
+            <div class="board-lane" data-stage="review"><h4>Review</h4><div class="board-tasks"><div class="board-task" draggable="true"><span>Quality check</span><label class="sr-only" for="task-4">Move quality check to</label><select id="task-4" aria-label="Move quality check to"><option value="todo">To do</option><option value="progress">In progress</option><option value="review" selected>Review</option><option value="delivered">Delivered</option></select></div></div></div>
+            <div class="board-lane" data-stage="delivered"><h4>Delivered</h4><div class="board-tasks"><div class="board-task" draggable="true"><span>Scheduled upload</span><label class="sr-only" for="task-5">Move scheduled upload to</label><select id="task-5" aria-label="Move scheduled upload to"><option value="todo">To do</option><option value="progress">In progress</option><option value="review">Review</option><option value="delivered" selected>Delivered</option></select></div></div></div>
+          </div><p class="board-hint">Drag a task or use its menu to move it.</p><span id="board-status" class="sr-only" aria-live="polite"></span>
+        </article>
+        <article class="stack-strategy stack-panel"><div><span class="stack-kicker">YouTube & strategy</span><h3>Make the idea<br>worth a look.</h3><p>Research, packaging and channel organisation.</p><div class="strategy-brands"><span><img src="assets/brand/vendor-icons/simple-youtube-FF0000.svg" alt="" width="23" height="23">YouTube</span><span><img src="assets/brand/vendor-icons/simple-youtubestudio-FF0000.svg" alt="" width="23" height="23">Studio</span><span><img src="assets/brand/vidiq.png" alt="" width="23" height="23">vidIQ</span></div></div><div class="strategy-art"><img src="psychological Thumbnail/psy Thumbnail (1).jpg" alt="Thumbnail design example" width="1920" height="1080" loading="lazy"><img src="GeoPolitical Thumbnails/Geo Thumbnail (4).jpg" alt="Thumbnail design example" width="1920" height="1080" loading="lazy"></div></article>
+      </div>
+      <div class="stack-essentials" aria-label="More tools I use">
+        <div><h3>Collaborate</h3><p><span><img src="assets/brand/vendor-icons/simple-discord-5865F2.svg" alt="" width="19" height="19">Discord</span><span><img src="assets/brand/vendor-icons/simple-loom-625DF5.svg" alt="" width="19" height="19">Loom</span><span><img src="assets/brand/vendor-icons/simple-googlemeet-00897B.svg" alt="" width="19" height="19">Google Meet</span></p></div>
+        <div><h3>Organise & deliver</h3><p><span><img src="assets/brand/vendor-icons/simple-googledrive-4285F4.svg" alt="" width="19" height="19">Drive</span><span><img src="assets/brand/vendor-icons/simple-googledocs-4285F4.svg" alt="" width="19" height="19">Docs</span><span><img src="assets/brand/vendor-icons/simple-googlesheets-34A853.svg" alt="" width="19" height="19">Sheets</span></p></div>
+        <div><h3>Connect & explore</h3><p><span><img src="assets/brand/vendor-icons/simple-upwork-6FDA44.svg" alt="" width="19" height="19">Upwork</span><span><img src="assets/brand/vendor-icons/simple-fiverr-1DBF73.svg" alt="" width="19" height="19">Fiverr</span><span><img src="assets/brand/vendor-icons/simple-behance-1769FF.svg" alt="" width="19" height="19">Behance</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CLIENT REVIEWS ========== -->
+  <section id="reviews" class="reviews-section">
+    <div class="section-header">
+      <span class="section-tag">Client Reviews</span>
+      <h2 class="section-title" id="reviews-title">What Clients Say</h2>
+    </div>
+    <div class="review-navigation" aria-label="Review navigation">
+      <button type="button" id="reviews-prev" aria-label="Scroll to previous reviews">&#8592;</button>
+      <button type="button" id="reviews-pause" aria-label="Pause moving reviews" aria-pressed="false">&#10074;&#10074;</button>
+      <button type="button" id="reviews-next" aria-label="Scroll to next reviews">&#8594;</button>
+    </div>
+    <div id="reviews-marquee" class="reviews-marquee" role="region" aria-labelledby="reviews-title">
+      <div id="reviews-track" class="reviews-track"></div>
+    </div>
+    <noscript><p>Enable JavaScript to see the reviews.</p></noscript>
+  </section>
+
+
   <!-- ========== EXPERIENCE ========== -->
   <section id="experience" class="experience">
     <div class="section-header">
       <span class="section-tag">Journey</span>
       <h2 class="section-title">Experience</h2>
-      <p class="section-subtitle">My professional journey in the creative world.</p>
+      <p class="section-subtitle">Graphic design, storytelling and production support for creators.</p>
     </div>
 
     <div class="experience-grid">
@@ -738,48 +1002,20 @@
 
   <!-- ========== CONTACT ========== -->
   <section id="contact" class="contact">
-    <div class="section-header">
-      <span class="section-tag">Let's Connect</span>
-      <h2 class="section-title">Let's Work Together</h2>
-      <p class="section-subtitle">Click a platform below to start your project.</p>
-    </div>
-
-    <div class="contact-grid">
-      <a href="https://www.fiverr.com/s/yv7qkY0" target="_blank" class="contact-card fiverr" id="contact-fiverr">
-        <div class="card-icon"><span class="fiverr-letter">f</span></div>
-        <div class="card-content">
-          <span>Order on</span>
-          <strong>Fiverr</strong>
-        </div>
-        <div class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-      </a>
-
-      <a href="http://bit.ly/4qeF6wi" target="_blank" class="contact-card upwork" id="contact-upwork">
-        <div class="card-icon"><i class="fa-brands fa-upwork"></i></div>
-        <div class="card-content">
-          <span>Hire on</span>
-          <strong>Upwork</strong>
-        </div>
-        <div class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-      </a>
-
-      <a href="https://wa.me/923368349562" target="_blank" class="contact-card whatsapp" id="contact-whatsapp">
-        <div class="card-icon"><i class="fa-brands fa-whatsapp"></i></div>
-        <div class="card-content">
-          <span>Chat on</span>
-          <strong>WhatsApp</strong>
-        </div>
-        <div class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-      </a>
-
-      <a href="mailto:shoaibjaan4312@gmail.com" class="contact-card email" id="contact-email">
-        <div class="card-icon"><i class="fa-solid fa-envelope"></i></div>
-        <div class="card-content">
-          <span>Send an</span>
-          <strong>Email</strong>
-        </div>
-        <div class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-      </a>
+    <div class="contact-inner">
+      <div class="contact-intro">
+        <span class="contact-label">Let's connect</span>
+        <h2>Have a project?<br><span>Let's talk.</span></h2>
+        <p>Tell me what you're making. Let's make it look great.</p>
+      </div>
+      <div class="contact-list" aria-label="Ways to contact Shoaib">
+        <a class="contact-tile" href="mailto:shoaibjaan4312@gmail.com" id="contact-email"><span class="contact-tile-icon contact-icon-email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><span class="contact-tile-copy"><strong>Email</strong><span>Send me a message</span></span><span class="contact-tile-arrow" aria-hidden="true">↗</span></a>
+        <a class="contact-tile" href="https://wa.me/923368349562" target="_blank" rel="noopener noreferrer" id="contact-whatsapp"><span class="contact-tile-icon contact-icon-whatsapp"><img src="assets/brand/vendor-icons/simple-whatsapp-25D366.svg" width="32" height="32" alt=""></span><span class="contact-tile-copy"><strong>WhatsApp</strong><span>Start a conversation</span></span><span class="contact-tile-arrow" aria-hidden="true">↗</span></a>
+        <a class="contact-tile" href="https://bit.ly/4qeF6wi" target="_blank" rel="noopener noreferrer" id="contact-upwork"><span class="contact-tile-icon contact-icon-upwork"><img src="assets/brand/vendor-icons/simple-upwork-14A800.svg" width="32" height="32" alt=""></span><span class="contact-tile-copy"><strong>Upwork</strong><span>Hire me on Upwork</span></span><span class="contact-tile-arrow" aria-hidden="true">↗</span></a>
+        <a class="contact-tile" href="https://www.fiverr.com/s/yv7qkY0" target="_blank" rel="noopener noreferrer" id="contact-fiverr"><span class="contact-tile-icon contact-icon-fiverr"><img src="assets/brand/vendor-icons/simple-fiverr-1DBF73.svg" width="32" height="32" alt=""></span><span class="contact-tile-copy"><strong>Fiverr</strong><span>Find me on Fiverr</span></span><span class="contact-tile-arrow" aria-hidden="true">↗</span></a>
+        <div class="contact-discord-tile"><a class="contact-discord-link" href="https://discord.com/users/1542881006170939494" target="_blank" rel="noopener noreferrer" aria-label="Open Shoaib's Discord profile"><span class="contact-tile-icon contact-icon-discord"><img src="assets/brand/vendor-icons/simple-discord-8C9EFF.svg" width="32" height="32" alt=""></span><span class="contact-tile-copy"><strong>Discord</strong><span id="discord-username">shoaib_amd_4312</span><small>View my Discord profile</small></span><span class="contact-tile-arrow" aria-hidden="true">↗</span></a><button id="copy-discord" type="button" aria-label="Copy Discord username">Copy username</button></div>
+        <p class="contact-copy-status" id="discord-copy-status" role="status" aria-live="polite"></p>
+      </div>
     </div>
   </section>
 
@@ -789,6 +1025,9 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="visibility.js"></script>
+  <script src="creative-stack.js"></script>
+  <script src="liquid-glass.js"></script>
 </body>
 
 </html>

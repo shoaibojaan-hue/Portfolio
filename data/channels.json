@@ -1,0 +1,252 @@
+[
+  {
+    "id": "hardwood-hank",
+    "sourceLabel": "Hardwood Hank",
+    "channelUrl": "https://www.youtube.com/@hardwoodhankyt/videos",
+    "channelId": "UCSbHMOqtAX2DvSJl4djytsQ",
+    "title": "Hank Hardwood",
+    "avatarUrl": "data/youtube-avatars/hardwood-hank.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/chiZlx8kO3jX4eVnsaNQGdi51jUT5eDF8P33et9L3VPK1mWs9eO5aC-nf0lG0ZbpAnoHANXOn6k=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "dale-oakfield",
+    "sourceLabel": "Dale Oakfield",
+    "channelUrl": "https://youtube.com/@daleoakfieldwoodworking",
+    "channelId": "UCfAbfnf_riu2GaZHsY_QVmQ",
+    "title": "Dale Oakfield's Workshop",
+    "avatarUrl": "data/youtube-avatars/dale-oakfield.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/bDAgz8ct99WjOaANdnPxKpO1dphkcb4OCYJIPT3IxyTLVvN9exabIdSTAOBYX9yW-PVvgqWOBQ=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "roger-the-pipeguy",
+    "sourceLabel": "Roger the Pipeguy",
+    "channelUrl": "https://youtube.com/@rogerthepipeguy",
+    "channelId": "UCR2C--KENITllxSo1aAbWWA",
+    "title": "Roger the Pipe Guy",
+    "avatarUrl": "data/youtube-avatars/roger-the-pipeguy.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/Y0AQyBI-hTx8gGWkA16cKUp05FPf6WxIw5rnzKz6Ype851QtwqNfs04KNWxAvdLX2d7aarGQ=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "diane-de-chambray",
+    "sourceLabel": "Diane de Chambray",
+    "channelUrl": "https://youtube.com/@dianedechambray",
+    "channelId": "UC2z5yffdjwr3xpr-iDp9Yvw",
+    "title": "Diane de Chambray",
+    "avatarUrl": "data/youtube-avatars/diane-de-chambray.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/dGqvf-E-DwbMCk7yZFVnZeZGotzs8mkkKjxsv4aUSI_LBIF9bXoLrLaOJrY11O8EObGuccu_Ug=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "scarlet-starling",
+    "sourceLabel": "Scarlet Starling",
+    "channelUrl": "https://youtube.com/@scarletsterlingyt",
+    "channelId": "UCTMwV-uy20eaRwFfc4Sx13g",
+    "title": "Scarlet Starling",
+    "avatarUrl": "data/youtube-avatars/scarlet-starling.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/Gsjy_-2hDvy4_AMRePLQdNXKXPyGK6JBv7BO8nhik67QNqhRdLakBaIV85I3H6wkSgPAedE0SA=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "frederick-barnes",
+    "sourceLabel": "Frederick Barnes",
+    "channelUrl": "https://youtube.com/@frederickbarnesyt",
+    "channelId": "UCSf0X7Rt96r7sx0uCiDgDcA",
+    "title": "Frederick Barnes",
+    "avatarUrl": "data/youtube-avatars/frederick-barnes.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/5O1ccskyu-FcgsX5M3wWqgX0sO1bQTg7TRg3jhaUSkKR5moCcEnpAqDlk-RRWI8xnvMgCLSK=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "sawdust-sam",
+    "sourceLabel": "Sawdust Sam",
+    "channelUrl": "https://youtube.com/@sawdustsamyt",
+    "channelId": "UC9cgehamPjCUSwYa8FoJW8g",
+    "title": "Sawdust Sam",
+    "avatarUrl": "data/youtube-avatars/sawdust-sam.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/4fVNhhakomFFNsNTcaQdEPd3B0TRILqgCI8MNKN6NQhwbF4__hWOiPLKpHHbdbfvMX7uz1vOTA=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "luca-marino",
+    "sourceLabel": "Luca Marino",
+    "channelUrl": "https://youtube.com/@lucamarinoyt",
+    "channelId": "UC3HeOA_IaSbzoA1syiZQP3A",
+    "title": "Luca Marino",
+    "avatarUrl": "data/youtube-avatars/luca-marino.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/nao1zJ0K9gq2YeHiWIsx00RfLRcvJ4US_0mDMCSXK7feFWXs1DqgahIVElfScGu7x-xsgvDEtZ0=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "beau-carter",
+    "sourceLabel": "Beau Carter",
+    "channelUrl": "https://youtube.com/@carterbeauyt",
+    "channelId": "UCLYQgCosHQ6XsExJzWN3uJg",
+    "title": "Beau Carter",
+    "avatarUrl": "data/youtube-avatars/beau-carter.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/WQ7LBZs8Eczle7R72f6NKKFz6QjLZ3FvEGQGJ0WkJPMjrRP1rWgSy2ZQ7NYTIuW7GOZulcQdtXw=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "backyard-brenda",
+    "sourceLabel": "Backyard Brenda",
+    "channelUrl": "https://youtube.com/@backyardbrendayt",
+    "channelId": "UCo4v1RyHARGMpUgHQUlSFMw",
+    "title": "Backyard Brenda",
+    "avatarUrl": "data/youtube-avatars/backyard-brenda.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/odS_HnGVVj6uAwTKCdQi1fp35QObztke3fS_Df1qOPH_82sXs4eIVv2tiuBojNT8kG19D0dXNg=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "walter-wren",
+    "sourceLabel": "Walter Wren",
+    "channelUrl": "https://youtube.com/@walterwrenyt",
+    "channelId": "UCG_Jop9Pj8uBogvvXe5HNGg",
+    "title": "Walter Wren",
+    "avatarUrl": "data/youtube-avatars/walter-wren.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/DruN8Odk2Hrqww_8sEtCZUkdRSgcFVbyDMIqtjZqwgAoaGOfNyNVjiSdbRduMsj_9HHMdV8Esg=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "norbert-daniels",
+    "sourceLabel": "Norbert Daniels",
+    "channelUrl": "https://youtube.com/@norbertdanielsyt1",
+    "channelId": "UCdvppRcUjEQzadHk7Cjg7Zg",
+    "title": "Norbert Daniels",
+    "avatarUrl": "data/youtube-avatars/norbert-daniels.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/MEB7CECNd8EX208BYdmcGtP3Xi2RzsgP2FgN_t2FhAN__5aR3kAl6P8PsVFafEfqNk4oToSV1Q=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "lance-kavanaugh",
+    "sourceLabel": "Lance Kavanaugh",
+    "channelUrl": "https://youtube.com/@lancekavanaughyt",
+    "channelId": "UCuo9yvU-rGKtW8K4EJoQoKw",
+    "title": "Lance Kavanaugh",
+    "avatarUrl": "data/youtube-avatars/lance-kavanaugh.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/cFicXzHXaCFYKUy2X9VjK8TG1ZUXNTcl_KkP2_R3pwfFvHekyA64KNA_ZOyBYApv1LDgi67W-tc=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "the-untamed-north",
+    "sourceLabel": "The Untamed North",
+    "channelUrl": "https://youtube.com/@northuntamed",
+    "channelId": "UCZbGh4hox4IrVaMZMonTNiQ",
+    "title": "The Untamed North",
+    "avatarUrl": "data/youtube-avatars/the-untamed-north.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/ujUbbv0qJKWN9w5s3OIAX801AJkj8cAOEr7rBx2R0lXlpSe7JSxXGl5Ckje-SWmC3pO9a2Entw=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "confirmed-contact",
+    "sourceLabel": "Confirmed Contact",
+    "channelUrl": "https://youtube.com/@confirmedcontact",
+    "channelId": "UCbwcdwEV5Cza-NOX8wAbe9A",
+    "title": "Confirmed Contact",
+    "avatarUrl": "data/youtube-avatars/confirmed-contact.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/8kL8hqtqhY8C4Zlqt3nJBIA_qG275uF93hmfLUUyaypPuzrWcSm68UTYtqgXqM8sO1J-Lm4jVuY=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "sabariin-mohamd",
+    "sourceLabel": "Sabariin Mohamd",
+    "channelUrl": "https://youtube.com/@sabariinmohamd",
+    "channelId": "UCtve--Qya5BfPfDttEEK9rw",
+    "title": "Sabariin Mohamd",
+    "avatarUrl": "data/youtube-avatars/sabariin-mohamd.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/ytc/AIdro_nn2r27xgt-QLsA4NOafS588bIhGJEP80r8XEC4pJEMwtmsmIosL5hG9gzQ2AyEbG8G0A=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "malcolmverse",
+    "sourceLabel": "Malcolmverse",
+    "channelUrl": "https://youtube.com/@malcolmverse",
+    "channelId": "UC8mABG-Rn8YFKWGdis_oqPg",
+    "title": "Malcolmverse",
+    "avatarUrl": "data/youtube-avatars/malcolmverse.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/_ejWVHNXpb9qmmmGwuAl4CVQpNYuICjLGcSHW1JoCQguxdRvDiuL7eFJSWNO4Dt5mcK5342F-Q=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "futurama-files",
+    "sourceLabel": "Futurama Files",
+    "channelUrl": "https://youtube.com/@futuramafiles",
+    "channelId": "UCo5h4WElIbzW1rilbXUHYLw",
+    "title": "Futurama Files",
+    "avatarUrl": "data/youtube-avatars/futurama-files.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/sj2H1GRVtCjnBO51ukmGkj1wHxmyQMp_9-pWGCHtt3YNrTk6ciWubLX9fU1TWIg2xpLBtLOkJnY=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "pop-playback",
+    "sourceLabel": "Pop Playback",
+    "channelUrl": "https://youtube.com/@popplayback00",
+    "channelId": "UCFs6u7t6ctNY7qmQjm0J8og",
+    "title": "Pop Playback",
+    "avatarUrl": "data/youtube-avatars/pop-playback.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/fjAXUpHtCLe5PDYjuoKGhPcDIoN3dxTw3H9XtKltpf2UvCYrxrmjLUv-HzW-muZMsSeAfrUF=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "frank-does-construction",
+    "sourceLabel": "Frank Does Construction",
+    "channelUrl": "https://youtube.com/@frankdoesconstruction",
+    "channelId": "UCh8HKqQWn5IQ3PBHDgMIo3w",
+    "title": "Frank Does Construction",
+    "avatarUrl": "data/youtube-avatars/frank-does-construction.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/Xpyz-VnHerlppaokF_s0Bj_Q3yRkTGLltr-sRPLOLg_PGFoa7X82QxIqX6YsAJDDKDQ_-NeIZBI=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "franks-land-report",
+    "sourceLabel": "Frank's Land Report",
+    "channelUrl": "https://youtube.com/@frankslandreport",
+    "channelId": "UClxJ1lLACuu_YePcuCqjdOw",
+    "title": "Frank's Land Report",
+    "avatarUrl": "data/youtube-avatars/franks-land-report.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/3uvdSxZ08B9zv0K_ErJ9VL4dD7uIJsi9tShGZSFyvle64VY9pszOaAxXODf4Nf3W_SKAbY_ohg=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "toms-time-machine",
+    "sourceLabel": "Tom's Time Machine",
+    "channelUrl": "https://youtube.com/@tomstimemachineyoutube",
+    "channelId": "UCI1U-9Q24wiDJHW9eZJpd5A",
+    "title": "Tom’s Time Machine",
+    "avatarUrl": "data/youtube-avatars/toms-time-machine.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/Dae9pYHIS9kATfg9KjneyAoKCWxe7MkkzZUcQJbrgb_v3j-BWT7sRO50MiZgb30L6_HDiky_OQ=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "ranger-reids-report",
+    "sourceLabel": "Ranger Reid's Report",
+    "channelUrl": "https://youtube.com/@rangerreidsreport",
+    "channelId": "UC4vHln4FEv0kvkGqAtgmcuQ",
+    "title": "Ranger Reid's Report",
+    "avatarUrl": "data/youtube-avatars/ranger-reids-report.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/7hi2jLxMNb4O1ol5oUuOTfrFhXJKsXg1pcnrG2tFAgYprOqekd2PJ2IZGT8bkutjunA3n_Y-BWE=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "toms-bbq-breakdown",
+    "sourceLabel": "Tom's BBQ Breakdown",
+    "channelUrl": "https://youtube.com/@tomsbbqbreakdown",
+    "channelId": "UCRvBVg5eI5E39EmkIwjERDw",
+    "title": "Tom’s BBQ Breakdown",
+    "avatarUrl": "data/youtube-avatars/toms-bbq-breakdown.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/6k2Tgp-A5PfVLr6kuuKxoLaC1NfFimnDCBh6Ttvvk3kb8GEyqpxGvqZkR2O83UZZVs50GYKqpg=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  },
+  {
+    "id": "rashad-abdulrahmaan",
+    "sourceLabel": "Rashad Abdul-Rahmaan",
+    "channelUrl": "https://youtube.com/@rashadabdulrahmaan",
+    "channelId": "UCd9VB5JrUpY7YMJ8gDc-lfA",
+    "title": "Rashad Abdul-Rahmaan",
+    "avatarUrl": "data/youtube-avatars/rashad-abdulrahmaan.jpg",
+    "remoteAvatarUrl": "https://yt3.googleusercontent.com/2wtJwWytOrNWBwq8_rBSfPk2fIHbKTYUevE4Y8rGjEMRRB5QJxyCKLFt0ozj3UwdZzm8XFvsbUY=s900-c-k-c0x00ffffff-no-rj",
+    "status": "resolved-public"
+  }
+]

@@ -1,0 +1,860 @@
+[
+  {
+    "id": "collection-01",
+    "sourceChannelRef": "Hardwood Hank",
+    "items": [
+      {
+        "videoId": "se6nDVFmyHk",
+        "videoUrl": "https://www.youtube.com/watch?v=se6nDVFmyHk",
+        "thumbnailUrl": "data/youtube-thumbnails/se6nDVFmyHk.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/se6nDVFmyHk/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "wows_Cy-7JM",
+        "videoUrl": "https://www.youtube.com/watch?v=wows_Cy-7JM",
+        "thumbnailUrl": "data/youtube-thumbnails/wows_Cy-7JM.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/wows_Cy-7JM/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "KLit5xVATG4",
+        "videoUrl": "https://www.youtube.com/watch?v=KLit5xVATG4",
+        "thumbnailUrl": "data/youtube-thumbnails/KLit5xVATG4.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/KLit5xVATG4/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "bkyYCWgPpMw",
+        "videoUrl": "https://www.youtube.com/watch?v=bkyYCWgPpMw",
+        "thumbnailUrl": "data/youtube-thumbnails/bkyYCWgPpMw.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/bkyYCWgPpMw/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-02",
+    "sourceChannelRef": "Dale Oakfield",
+    "items": [
+      {
+        "videoId": "k4U6Vhv7Luo",
+        "videoUrl": "https://www.youtube.com/watch?v=k4U6Vhv7Luo",
+        "thumbnailUrl": "data/youtube-thumbnails/k4U6Vhv7Luo.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/k4U6Vhv7Luo/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "_9LE-RzHNz8",
+        "videoUrl": "https://www.youtube.com/watch?v=_9LE-RzHNz8",
+        "thumbnailUrl": "data/youtube-thumbnails/_9LE-RzHNz8.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/_9LE-RzHNz8/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "Pdm4mNFDh8M",
+        "videoUrl": "https://www.youtube.com/watch?v=Pdm4mNFDh8M",
+        "thumbnailUrl": "data/youtube-thumbnails/Pdm4mNFDh8M.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/Pdm4mNFDh8M/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "AEo_NuEw3Os",
+        "videoUrl": "https://www.youtube.com/watch?v=AEo_NuEw3Os",
+        "thumbnailUrl": "data/youtube-thumbnails/AEo_NuEw3Os.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/AEo_NuEw3Os/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "QEX_WfvrSTU",
+        "videoUrl": "https://www.youtube.com/watch?v=QEX_WfvrSTU",
+        "thumbnailUrl": "data/youtube-thumbnails/QEX_WfvrSTU.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/QEX_WfvrSTU/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-03",
+    "sourceChannelRef": "Roger the Pipeguy",
+    "items": [
+      {
+        "videoId": "Rkm2BnFL9FA",
+        "videoUrl": "https://www.youtube.com/watch?v=Rkm2BnFL9FA",
+        "thumbnailUrl": "data/youtube-thumbnails/Rkm2BnFL9FA.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/Rkm2BnFL9FA/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "wCOLbhXroM0",
+        "videoUrl": "https://www.youtube.com/watch?v=wCOLbhXroM0",
+        "thumbnailUrl": "data/youtube-thumbnails/wCOLbhXroM0.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/wCOLbhXroM0/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "EQyyiAnRg0o",
+        "videoUrl": "https://www.youtube.com/watch?v=EQyyiAnRg0o",
+        "thumbnailUrl": "data/youtube-thumbnails/EQyyiAnRg0o.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/EQyyiAnRg0o/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "CLiGOyCFpZU",
+        "videoUrl": "https://www.youtube.com/watch?v=CLiGOyCFpZU",
+        "thumbnailUrl": "data/youtube-thumbnails/CLiGOyCFpZU.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/CLiGOyCFpZU/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-04",
+    "sourceChannelRef": "Diane de Chambray",
+    "items": [
+      {
+        "videoId": "Rba36JLtcYY",
+        "videoUrl": "https://www.youtube.com/watch?v=Rba36JLtcYY",
+        "thumbnailUrl": "data/youtube-thumbnails/Rba36JLtcYY.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/Rba36JLtcYY/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "egJ5B6d879c",
+        "videoUrl": "https://www.youtube.com/watch?v=egJ5B6d879c",
+        "thumbnailUrl": "data/youtube-thumbnails/egJ5B6d879c.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/egJ5B6d879c/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "xMXB-fpKngM",
+        "videoUrl": "https://www.youtube.com/watch?v=xMXB-fpKngM",
+        "thumbnailUrl": "data/youtube-thumbnails/xMXB-fpKngM.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/xMXB-fpKngM/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "qmYPg0L3qZU",
+        "videoUrl": "https://www.youtube.com/watch?v=qmYPg0L3qZU",
+        "thumbnailUrl": "data/youtube-thumbnails/qmYPg0L3qZU.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/qmYPg0L3qZU/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-05",
+    "sourceChannelRef": "Scarlet Starling",
+    "items": [
+      {
+        "videoId": "w6w_ktMBHXM",
+        "videoUrl": "https://www.youtube.com/watch?v=w6w_ktMBHXM",
+        "thumbnailUrl": "data/youtube-thumbnails/w6w_ktMBHXM.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/w6w_ktMBHXM/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "yl-Vq9WyLzY",
+        "videoUrl": "https://www.youtube.com/watch?v=yl-Vq9WyLzY",
+        "thumbnailUrl": "data/youtube-thumbnails/yl-Vq9WyLzY.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/yl-Vq9WyLzY/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "XGBMW0cEggI",
+        "videoUrl": "https://www.youtube.com/watch?v=XGBMW0cEggI",
+        "thumbnailUrl": "data/youtube-thumbnails/XGBMW0cEggI.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/XGBMW0cEggI/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "EVFmbo51Ou0",
+        "videoUrl": "https://www.youtube.com/watch?v=EVFmbo51Ou0",
+        "thumbnailUrl": "data/youtube-thumbnails/EVFmbo51Ou0.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/EVFmbo51Ou0/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "LOva6FKrS8U",
+        "videoUrl": "https://www.youtube.com/watch?v=LOva6FKrS8U",
+        "thumbnailUrl": "data/youtube-thumbnails/LOva6FKrS8U.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/LOva6FKrS8U/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-06",
+    "sourceChannelRef": "Frederick Barnes",
+    "items": [
+      {
+        "videoId": "5pQAWcEsr3Q",
+        "videoUrl": "https://www.youtube.com/watch?v=5pQAWcEsr3Q",
+        "thumbnailUrl": "data/youtube-thumbnails/5pQAWcEsr3Q.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/5pQAWcEsr3Q/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "5iX1Jdj52O4",
+        "videoUrl": "https://www.youtube.com/watch?v=5iX1Jdj52O4",
+        "thumbnailUrl": "data/youtube-thumbnails/5iX1Jdj52O4.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/5iX1Jdj52O4/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "eMF6UqMj8ic",
+        "videoUrl": "https://www.youtube.com/watch?v=eMF6UqMj8ic",
+        "thumbnailUrl": "data/youtube-thumbnails/eMF6UqMj8ic.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/eMF6UqMj8ic/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "zMShSjbfnfc",
+        "videoUrl": "https://www.youtube.com/watch?v=zMShSjbfnfc",
+        "thumbnailUrl": "data/youtube-thumbnails/zMShSjbfnfc.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/zMShSjbfnfc/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "7cQ1XRh42Ks",
+        "videoUrl": "https://www.youtube.com/watch?v=7cQ1XRh42Ks",
+        "thumbnailUrl": "data/youtube-thumbnails/7cQ1XRh42Ks.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/7cQ1XRh42Ks/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-07",
+    "sourceChannelRef": "Sawdust Sam",
+    "items": [
+      {
+        "videoId": "X6lSLSFNN3Y",
+        "videoUrl": "https://www.youtube.com/watch?v=X6lSLSFNN3Y",
+        "thumbnailUrl": "data/youtube-thumbnails/X6lSLSFNN3Y.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/X6lSLSFNN3Y/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "fwS6hy7IlSM",
+        "videoUrl": "https://www.youtube.com/watch?v=fwS6hy7IlSM",
+        "thumbnailUrl": "data/youtube-thumbnails/fwS6hy7IlSM.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/fwS6hy7IlSM/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "F4PB251RjEg",
+        "videoUrl": "https://www.youtube.com/watch?v=F4PB251RjEg",
+        "thumbnailUrl": "data/youtube-thumbnails/F4PB251RjEg.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/F4PB251RjEg/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "yOZLgBaw0p8",
+        "videoUrl": "https://www.youtube.com/watch?v=yOZLgBaw0p8",
+        "thumbnailUrl": "data/youtube-thumbnails/yOZLgBaw0p8.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/yOZLgBaw0p8/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "0QuTiaDeLJQ",
+        "videoUrl": "https://www.youtube.com/watch?v=0QuTiaDeLJQ",
+        "thumbnailUrl": "data/youtube-thumbnails/0QuTiaDeLJQ.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/0QuTiaDeLJQ/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-08",
+    "sourceChannelRef": "Luca Marino",
+    "items": [
+      {
+        "videoId": "VCyCjkcThWo",
+        "videoUrl": "https://www.youtube.com/watch?v=VCyCjkcThWo",
+        "thumbnailUrl": "data/youtube-thumbnails/VCyCjkcThWo.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/VCyCjkcThWo/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "zwPqjWf3dMg",
+        "videoUrl": "https://www.youtube.com/watch?v=zwPqjWf3dMg",
+        "thumbnailUrl": "data/youtube-thumbnails/zwPqjWf3dMg.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/zwPqjWf3dMg/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "URaVjEezn_g",
+        "videoUrl": "https://www.youtube.com/watch?v=URaVjEezn_g",
+        "thumbnailUrl": "data/youtube-thumbnails/URaVjEezn_g.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/URaVjEezn_g/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "8HwSu4o4sms",
+        "videoUrl": "https://www.youtube.com/watch?v=8HwSu4o4sms",
+        "thumbnailUrl": "data/youtube-thumbnails/8HwSu4o4sms.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/8HwSu4o4sms/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-09",
+    "sourceChannelRef": "Beau Carter",
+    "items": [
+      {
+        "videoId": "OpAsaJbpHBI",
+        "videoUrl": "https://www.youtube.com/watch?v=OpAsaJbpHBI",
+        "thumbnailUrl": "data/youtube-thumbnails/OpAsaJbpHBI.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/OpAsaJbpHBI/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "sOvchiMbU3w",
+        "videoUrl": "https://www.youtube.com/watch?v=sOvchiMbU3w",
+        "thumbnailUrl": "data/youtube-thumbnails/sOvchiMbU3w.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/sOvchiMbU3w/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "Ti2f8AIGLnA",
+        "videoUrl": "https://www.youtube.com/watch?v=Ti2f8AIGLnA",
+        "thumbnailUrl": "data/youtube-thumbnails/Ti2f8AIGLnA.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/Ti2f8AIGLnA/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "oKDVhja_pZo",
+        "videoUrl": "https://www.youtube.com/watch?v=oKDVhja_pZo",
+        "thumbnailUrl": "data/youtube-thumbnails/oKDVhja_pZo.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/oKDVhja_pZo/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-11",
+    "sourceChannelRef": "Walter Wren",
+    "items": [
+      {
+        "videoId": "L7jb6996lSA",
+        "videoUrl": "https://www.youtube.com/watch?v=L7jb6996lSA",
+        "thumbnailUrl": "data/youtube-thumbnails/L7jb6996lSA.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/L7jb6996lSA/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "Wxuyo7onJSQ",
+        "videoUrl": "https://www.youtube.com/watch?v=Wxuyo7onJSQ",
+        "thumbnailUrl": "data/youtube-thumbnails/Wxuyo7onJSQ.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/Wxuyo7onJSQ/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "hV54jFTwhdE",
+        "videoUrl": "https://www.youtube.com/watch?v=hV54jFTwhdE",
+        "thumbnailUrl": "data/youtube-thumbnails/hV54jFTwhdE.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/hV54jFTwhdE/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "8Sx7T_riJG8",
+        "videoUrl": "https://www.youtube.com/watch?v=8Sx7T_riJG8",
+        "thumbnailUrl": "data/youtube-thumbnails/8Sx7T_riJG8.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/8Sx7T_riJG8/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-12",
+    "sourceChannelRef": "Norbert Daniels",
+    "items": [
+      {
+        "videoId": "kvHw4a9Ctuw",
+        "videoUrl": "https://www.youtube.com/watch?v=kvHw4a9Ctuw",
+        "thumbnailUrl": "data/youtube-thumbnails/kvHw4a9Ctuw.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/kvHw4a9Ctuw/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "3TLy5vjGVxE",
+        "videoUrl": "https://www.youtube.com/watch?v=3TLy5vjGVxE",
+        "thumbnailUrl": "data/youtube-thumbnails/3TLy5vjGVxE.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/3TLy5vjGVxE/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "zptKTVUzfBs",
+        "videoUrl": "https://www.youtube.com/watch?v=zptKTVUzfBs",
+        "thumbnailUrl": "data/youtube-thumbnails/zptKTVUzfBs.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/zptKTVUzfBs/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "MgR6AuMEXg8",
+        "videoUrl": "https://www.youtube.com/watch?v=MgR6AuMEXg8",
+        "thumbnailUrl": "data/youtube-thumbnails/MgR6AuMEXg8.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/MgR6AuMEXg8/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-13",
+    "sourceChannelRef": "Lance Kavanaugh",
+    "items": [
+      {
+        "videoId": "5iiJ0Q4fdbY",
+        "videoUrl": "https://www.youtube.com/watch?v=5iiJ0Q4fdbY",
+        "thumbnailUrl": "data/youtube-thumbnails/5iiJ0Q4fdbY.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/5iiJ0Q4fdbY/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "zIroqrnr7zg",
+        "videoUrl": "https://www.youtube.com/watch?v=zIroqrnr7zg",
+        "thumbnailUrl": "data/youtube-thumbnails/zIroqrnr7zg.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/zIroqrnr7zg/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "3h0bNhc9dDU",
+        "videoUrl": "https://www.youtube.com/watch?v=3h0bNhc9dDU",
+        "thumbnailUrl": "data/youtube-thumbnails/3h0bNhc9dDU.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/3h0bNhc9dDU/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "6YjlknhknXA",
+        "videoUrl": "https://www.youtube.com/watch?v=6YjlknhknXA",
+        "thumbnailUrl": "data/youtube-thumbnails/6YjlknhknXA.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/6YjlknhknXA/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "9z_Yac96RRU",
+        "videoUrl": "https://www.youtube.com/watch?v=9z_Yac96RRU",
+        "thumbnailUrl": "data/youtube-thumbnails/9z_Yac96RRU.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/9z_Yac96RRU/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-14",
+    "sourceChannelRef": "The Untamed North",
+    "items": [
+      {
+        "videoId": "g255hPA4bLk",
+        "videoUrl": "https://www.youtube.com/watch?v=g255hPA4bLk",
+        "thumbnailUrl": "data/youtube-thumbnails/g255hPA4bLk.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/g255hPA4bLk/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "5B7Yg1mh4aQ",
+        "videoUrl": "https://www.youtube.com/watch?v=5B7Yg1mh4aQ",
+        "thumbnailUrl": "data/youtube-thumbnails/5B7Yg1mh4aQ.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/5B7Yg1mh4aQ/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "BJFTd59LZ6I",
+        "videoUrl": "https://www.youtube.com/watch?v=BJFTd59LZ6I",
+        "thumbnailUrl": "data/youtube-thumbnails/BJFTd59LZ6I.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/BJFTd59LZ6I/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "hvxKKQgb4ds",
+        "videoUrl": "https://www.youtube.com/watch?v=hvxKKQgb4ds",
+        "thumbnailUrl": "data/youtube-thumbnails/hvxKKQgb4ds.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/hvxKKQgb4ds/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "mm44Vr_TFSY",
+        "videoUrl": "https://www.youtube.com/watch?v=mm44Vr_TFSY",
+        "thumbnailUrl": "data/youtube-thumbnails/mm44Vr_TFSY.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/mm44Vr_TFSY/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-15",
+    "sourceChannelRef": "Confirmed Contact",
+    "items": [
+      {
+        "videoId": "yYht7-POB0k",
+        "videoUrl": "https://www.youtube.com/watch?v=yYht7-POB0k",
+        "thumbnailUrl": "data/youtube-thumbnails/yYht7-POB0k.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/yYht7-POB0k/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "9VcDe_Oo3nY",
+        "videoUrl": "https://www.youtube.com/watch?v=9VcDe_Oo3nY",
+        "thumbnailUrl": "data/youtube-thumbnails/9VcDe_Oo3nY.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/9VcDe_Oo3nY/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "yjSLFz0cU7E",
+        "videoUrl": "https://www.youtube.com/watch?v=yjSLFz0cU7E",
+        "thumbnailUrl": "data/youtube-thumbnails/yjSLFz0cU7E.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/yjSLFz0cU7E/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "LgKmrPWMrXM",
+        "videoUrl": "https://www.youtube.com/watch?v=LgKmrPWMrXM",
+        "thumbnailUrl": "data/youtube-thumbnails/LgKmrPWMrXM.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/LgKmrPWMrXM/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-16",
+    "sourceChannelRef": "Sabariin Mohamd",
+    "items": [
+      {
+        "videoId": "b8gqKDWr4FY",
+        "videoUrl": "https://www.youtube.com/watch?v=b8gqKDWr4FY",
+        "thumbnailUrl": "data/youtube-thumbnails/b8gqKDWr4FY.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/b8gqKDWr4FY/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "PgWI4CpQpKk",
+        "videoUrl": "https://www.youtube.com/watch?v=PgWI4CpQpKk",
+        "thumbnailUrl": "data/youtube-thumbnails/PgWI4CpQpKk.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/PgWI4CpQpKk/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "hisECt9eBzo",
+        "videoUrl": "https://www.youtube.com/watch?v=hisECt9eBzo",
+        "thumbnailUrl": "data/youtube-thumbnails/hisECt9eBzo.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/hisECt9eBzo/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "Jq7zJResHK8",
+        "videoUrl": "https://www.youtube.com/watch?v=Jq7zJResHK8",
+        "thumbnailUrl": "data/youtube-thumbnails/Jq7zJResHK8.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/Jq7zJResHK8/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-17",
+    "sourceChannelRef": "Malcolmverse",
+    "items": [
+      {
+        "videoId": "eTHUX2WeDcg",
+        "videoUrl": "https://www.youtube.com/watch?v=eTHUX2WeDcg",
+        "thumbnailUrl": "data/youtube-thumbnails/eTHUX2WeDcg.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/eTHUX2WeDcg/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "o92swnpaKNI",
+        "videoUrl": "https://www.youtube.com/watch?v=o92swnpaKNI",
+        "thumbnailUrl": "data/youtube-thumbnails/o92swnpaKNI.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/o92swnpaKNI/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "XinXr98pFN8",
+        "videoUrl": "https://www.youtube.com/watch?v=XinXr98pFN8",
+        "thumbnailUrl": "data/youtube-thumbnails/XinXr98pFN8.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/XinXr98pFN8/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "tFK4NC68nt0",
+        "videoUrl": "https://www.youtube.com/watch?v=tFK4NC68nt0",
+        "thumbnailUrl": "data/youtube-thumbnails/tFK4NC68nt0.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/tFK4NC68nt0/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-18",
+    "sourceChannelRef": "Futurama Files",
+    "items": [
+      {
+        "videoId": "-ADZxwMBslg",
+        "videoUrl": "https://www.youtube.com/watch?v=-ADZxwMBslg",
+        "thumbnailUrl": "data/youtube-thumbnails/-ADZxwMBslg.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/-ADZxwMBslg/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "avfBJNc32-U",
+        "videoUrl": "https://www.youtube.com/watch?v=avfBJNc32-U",
+        "thumbnailUrl": "data/youtube-thumbnails/avfBJNc32-U.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/avfBJNc32-U/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "TszEHKFvcII",
+        "videoUrl": "https://www.youtube.com/watch?v=TszEHKFvcII",
+        "thumbnailUrl": "data/youtube-thumbnails/TszEHKFvcII.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/TszEHKFvcII/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "GuLY05ipdZk",
+        "videoUrl": "https://www.youtube.com/watch?v=GuLY05ipdZk",
+        "thumbnailUrl": "data/youtube-thumbnails/GuLY05ipdZk.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/GuLY05ipdZk/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-19",
+    "sourceChannelRef": "Pop Playback",
+    "items": [
+      {
+        "videoId": "NTRaA-80IYc",
+        "videoUrl": "https://www.youtube.com/watch?v=NTRaA-80IYc",
+        "thumbnailUrl": "data/youtube-thumbnails/NTRaA-80IYc.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/NTRaA-80IYc/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "wN5x7EpGLBA",
+        "videoUrl": "https://www.youtube.com/watch?v=wN5x7EpGLBA",
+        "thumbnailUrl": "data/youtube-thumbnails/wN5x7EpGLBA.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/wN5x7EpGLBA/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "FUfECmsLsNk",
+        "videoUrl": "https://www.youtube.com/watch?v=FUfECmsLsNk",
+        "thumbnailUrl": "data/youtube-thumbnails/FUfECmsLsNk.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/FUfECmsLsNk/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "uIvBPwUSuwA",
+        "videoUrl": "https://www.youtube.com/watch?v=uIvBPwUSuwA",
+        "thumbnailUrl": "data/youtube-thumbnails/uIvBPwUSuwA.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/uIvBPwUSuwA/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-20",
+    "sourceChannelRef": "Frank Does Construction",
+    "items": [
+      {
+        "videoId": "sBxJpLV0dtw",
+        "videoUrl": "https://www.youtube.com/watch?v=sBxJpLV0dtw",
+        "thumbnailUrl": "data/youtube-thumbnails/sBxJpLV0dtw.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/sBxJpLV0dtw/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "Pv8UnEznzF8",
+        "videoUrl": "https://www.youtube.com/watch?v=Pv8UnEznzF8",
+        "thumbnailUrl": "data/youtube-thumbnails/Pv8UnEznzF8.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/Pv8UnEznzF8/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "zBl2l-rubYE",
+        "videoUrl": "https://www.youtube.com/watch?v=zBl2l-rubYE",
+        "thumbnailUrl": "data/youtube-thumbnails/zBl2l-rubYE.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/zBl2l-rubYE/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "4i0a-mLxRMc",
+        "videoUrl": "https://www.youtube.com/watch?v=4i0a-mLxRMc",
+        "thumbnailUrl": "data/youtube-thumbnails/4i0a-mLxRMc.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/4i0a-mLxRMc/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "7mnVJgE7U0I",
+        "videoUrl": "https://www.youtube.com/watch?v=7mnVJgE7U0I",
+        "thumbnailUrl": "data/youtube-thumbnails/7mnVJgE7U0I.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/7mnVJgE7U0I/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-21",
+    "sourceChannelRef": "Frank's Land Report",
+    "items": [
+      {
+        "videoId": "xAdNwNpispQ",
+        "videoUrl": "https://www.youtube.com/watch?v=xAdNwNpispQ",
+        "thumbnailUrl": "data/youtube-thumbnails/xAdNwNpispQ.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/xAdNwNpispQ/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "A329Nv57pSk",
+        "videoUrl": "https://www.youtube.com/watch?v=A329Nv57pSk",
+        "thumbnailUrl": "data/youtube-thumbnails/A329Nv57pSk.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/A329Nv57pSk/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "P73HhVM4Xec",
+        "videoUrl": "https://www.youtube.com/watch?v=P73HhVM4Xec",
+        "thumbnailUrl": "data/youtube-thumbnails/P73HhVM4Xec.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/P73HhVM4Xec/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "LW2SfznzFtI",
+        "videoUrl": "https://www.youtube.com/watch?v=LW2SfznzFtI",
+        "thumbnailUrl": "data/youtube-thumbnails/LW2SfznzFtI.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/LW2SfznzFtI/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-22",
+    "sourceChannelRef": "Tom's Time Machine",
+    "items": [
+      {
+        "videoId": "R-yRP2_cgZA",
+        "videoUrl": "https://www.youtube.com/watch?v=R-yRP2_cgZA",
+        "thumbnailUrl": "data/youtube-thumbnails/R-yRP2_cgZA.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/R-yRP2_cgZA/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "LFAdrWmBiSs",
+        "videoUrl": "https://www.youtube.com/watch?v=LFAdrWmBiSs",
+        "thumbnailUrl": "data/youtube-thumbnails/LFAdrWmBiSs.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/LFAdrWmBiSs/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "qFWjTfSW4T0",
+        "videoUrl": "https://www.youtube.com/watch?v=qFWjTfSW4T0",
+        "thumbnailUrl": "data/youtube-thumbnails/qFWjTfSW4T0.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/qFWjTfSW4T0/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "R26TzLtNKCU",
+        "videoUrl": "https://www.youtube.com/watch?v=R26TzLtNKCU",
+        "thumbnailUrl": "data/youtube-thumbnails/R26TzLtNKCU.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/R26TzLtNKCU/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-23",
+    "sourceChannelRef": "Ranger Reid's Report",
+    "items": [
+      {
+        "videoId": "BvlgeshqD20",
+        "videoUrl": "https://www.youtube.com/watch?v=BvlgeshqD20",
+        "thumbnailUrl": "data/youtube-thumbnails/BvlgeshqD20.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/BvlgeshqD20/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "yHlBtYl5-Bw",
+        "videoUrl": "https://www.youtube.com/watch?v=yHlBtYl5-Bw",
+        "thumbnailUrl": "data/youtube-thumbnails/yHlBtYl5-Bw.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/yHlBtYl5-Bw/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "lEIoyqNjyFk",
+        "videoUrl": "https://www.youtube.com/watch?v=lEIoyqNjyFk",
+        "thumbnailUrl": "data/youtube-thumbnails/lEIoyqNjyFk.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/lEIoyqNjyFk/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "F8q3YuCxDbw",
+        "videoUrl": "https://www.youtube.com/watch?v=F8q3YuCxDbw",
+        "thumbnailUrl": "data/youtube-thumbnails/F8q3YuCxDbw.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/F8q3YuCxDbw/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-24",
+    "sourceChannelRef": "Tom's BBQ Breakdown",
+    "items": [
+      {
+        "videoId": "QDiDowGai-0",
+        "videoUrl": "https://www.youtube.com/watch?v=QDiDowGai-0",
+        "thumbnailUrl": "data/youtube-thumbnails/QDiDowGai-0.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/QDiDowGai-0/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "w0Ir_SZ2zY4",
+        "videoUrl": "https://www.youtube.com/watch?v=w0Ir_SZ2zY4",
+        "thumbnailUrl": "data/youtube-thumbnails/w0Ir_SZ2zY4.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/w0Ir_SZ2zY4/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "9eK67t9KFM8",
+        "videoUrl": "https://www.youtube.com/watch?v=9eK67t9KFM8",
+        "thumbnailUrl": "data/youtube-thumbnails/9eK67t9KFM8.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/9eK67t9KFM8/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  },
+  {
+    "id": "collection-25",
+    "sourceChannelRef": "Rashad Abdul-Rahmaan",
+    "items": [
+      {
+        "videoId": "EcYEodoZGwI",
+        "videoUrl": "https://www.youtube.com/watch?v=EcYEodoZGwI",
+        "thumbnailUrl": "data/youtube-thumbnails/EcYEodoZGwI.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/EcYEodoZGwI/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "H6KW5GULCis",
+        "videoUrl": "https://www.youtube.com/watch?v=H6KW5GULCis",
+        "thumbnailUrl": "data/youtube-thumbnails/H6KW5GULCis.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/H6KW5GULCis/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "GkowuEkXLVQ",
+        "videoUrl": "https://www.youtube.com/watch?v=GkowuEkXLVQ",
+        "thumbnailUrl": "data/youtube-thumbnails/GkowuEkXLVQ.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/GkowuEkXLVQ/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      },
+      {
+        "videoId": "VRL9q3k0m3o",
+        "videoUrl": "https://www.youtube.com/watch?v=VRL9q3k0m3o",
+        "thumbnailUrl": "data/youtube-thumbnails/VRL9q3k0m3o.jpg",
+        "remoteThumbnailUrl": "https://i.ytimg.com/vi/VRL9q3k0m3o/hqdefault.jpg",
+        "status": "local-public-thumbnail"
+      }
+    ]
+  }
+]
