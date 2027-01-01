@@ -1,46 +1,62 @@
-// Interaction-level checks with a minimal DOM; visual and touch testing need a browser.
+// Run with Node. Exercise keyboard and pointer activation independently of layout.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const path = require('node:path');
 const vm = require('node:vm');
-class Element {
-    constructor(dataset = {}) {
-        this.dataset = dataset; this.handlers = {}; this.style = {}; this.classes = new Set();
-        this.classList = { add: k => this.classes.add(k), remove: k => this.classes.delete(k) };
-    }
-    addEventListener(name, fn) { this.handlers[name] = fn; }
-    closest() { return null; }
-    setPointerCapture() {}
-    getBoundingClientRect() { return { left: 10, top: 10, right: 110, bottom: 60, width: 100, height: 50 }; }
-}
-const guideToggle = new Element(), guides = new Element(), aiStatus = new Element(), boardStatus = new Element();
-const orbit = new Element({ role: 'Explore ideas.' });
-orbit.parentElement = { getBoundingClientRect: () => ({ left: 0, top: 0, right: 400, bottom: 300 }) };
-const lanes = ['todo', 'progress', 'review', 'delivered'].map(stage => {
-    const lane = new Element({ stage }); lane.title = new Element(); lane.title.textContent = stage;
-    lane.list = { appendChild(task) { task.parent = stage; } };
-    lane.querySelector = selector => selector === 'h4' ? lane.title : lane.list;
-    lane.contains = () => false;
-    return lane;
+
+const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+const markup = [...html.matchAll(/<button class="tool-key"[^>]*>/g)].map(m =>
+  Object.fromEntries([...m[0].matchAll(/([\w-]+)="([^"]*)"/g)].map(([, attr, value]) => [attr, value]))
+);
+assert.equal(markup.length, 24);
+assert.equal(new Set(markup.map(key => key['aria-label'])).size, markup.length);
+let columns = 12, focused;
+const keys = markup.map((attrs, i) => ({
+  ...attrs,
+  dataset: { description: attrs['data-description'] },
+  tabIndex: Number(attrs.tabindex),
+  get offsetTop() { return Math.floor(i / columns) * 100; },
+  setAttribute(k, v) { this[k] = v; },
+  getAttribute(k) { return this[k]; },
+  addEventListener(name, listener) { this[name] = listener; },
+  focus() { focused = this; },
+  scrollIntoView() {}
+}));
+const name = {}, copy = {};
+const panel = {
+  querySelector(selector) { return selector === 'strong' ? name : copy; }
+};
+const deck = { querySelectorAll: () => keys, querySelector: () => panel };
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../creative-stack.js'), 'utf8'), {
+  document: { querySelector: () => deck },
+  matchMedia: () => ({ matches: true })
 });
-const task = new Element(), select = new Element(), text = new Element(); text.textContent = 'Thumbnail design';
-task.querySelector = selector => selector === 'select' ? select : text;
-const board = new Element();
-board.querySelector = selector => lanes.find(l => selector.includes(`"${l.dataset.stage}"`));
-board.querySelectorAll = selector => selector === '.board-task' ? [task] : lanes;
-const section = new Element();
-section.querySelector = selector => selector === '.demo-board' ? board : guides;
-section.querySelectorAll = () => [orbit];
-const elements = { 'creative-stack': section, 'stack-guides': guideToggle, 'stack-ai-status': aiStatus, 'board-status': boardStatus };
-const context = { document: { getElementById: id => elements[id], hidden: false }, window: { matchMedia: () => ({ matches: true }) }, requestAnimationFrame: () => 1, cancelAnimationFrame() {} };
-vm.runInNewContext(fs.readFileSync('creative-stack.js', 'utf8'), context);
-guideToggle.checked = false; guideToggle.handlers.change(); assert.equal(guides.hidden, true);
-guideToggle.checked = true; guideToggle.handlers.change(); assert.equal(guides.hidden, false);
-orbit.handlers.click(); assert.equal(aiStatus.textContent, 'Explore ideas.');
-orbit.handlers.pointerdown({ button: 0, pointerId: 1, clientX: 20, clientY: 20 });
-orbit.handlers.pointermove({ clientX: 55, clientY: 35 }); assert.match(orbit.style.transform, /35px, 15px/);
-orbit.handlers.pointerup(); assert.equal(orbit.style.transform, 'translate3d(0px, 0px, 0)');
-select.handlers.change({ target: { value: 'review' } }); assert.equal(task.parent, 'review'); assert.equal(select.value, 'review');
-task.handlers.dragstart({ target: task, dataTransfer: { setData() {} } });
-lanes[3].handlers.drop({ preventDefault() {} }); assert.equal(task.parent, 'delivered');
-assert.match(boardStatus.textContent, /delivered/);
-console.log('Guides, AI interaction, reduced-motion return, board menu and drag/drop passed.');
+function check(i) {
+  assert.equal(keys[i]['aria-pressed'], 'true');
+  assert.equal(keys.filter(key => key['aria-pressed'] === 'true').length, 1);
+  assert.equal(keys[i].tabIndex, 0);
+  assert.equal(keys.filter(key => key.tabIndex === 0).length, 1);
+  assert.equal(keys[i]['aria-controls'], 'tool-display');
+  assert(copy.textContent && name.textContent);
+  assert.equal(copy.textContent, markup[i]['data-description']);
+  assert.equal(name.textContent, markup[i]['aria-label']);
+}
+function move(from, key, to) {
+  keys[from].keydown({ key, preventDefault() {} });
+  assert.equal(focused, keys[to]);
+  check(to);
+}
+keys[0].keydown({ key: 'Tab', preventDefault() { assert.fail('Tab must leave the toolbar'); } });
+for (let i = keys.length - 1; i >= 0; i--) {
+  keys[i].click();
+  check(i);
+}
+move(0, 'ArrowLeft', 23);
+move(23, 'ArrowRight', 0);
+for (columns of [12, 6, 3]) {
+  move(0, 'ArrowDown', columns);
+  move(columns, 'End', 23);
+  move(23, 'ArrowUp', 23 - columns);
+  move(23 - columns, 'Home', 0);
+}
+console.log('All tool keys, display updates and keyboard navigation passed.');

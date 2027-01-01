@@ -1,118 +1,110 @@
 (() => {
-    const section = document.getElementById('mobile-readability');
-    if (!section) return;
-
-    const devices = section.querySelector('.visibility-devices');
-    const laptopColumn = section.querySelector('.laptop-column');
-    const phoneColumn = section.querySelector('.phone-column');
-    const desktopGrid = document.getElementById('desktop-feed-grid');
-    const mobileGrid = document.getElementById('mobile-feed-grid');
-    const phone = section.querySelector('.phone');
-    const desktopRange = document.getElementById('desktop-size');
-    const mobileRange = document.getElementById('mobile-size');
-    const desktopOutput = document.getElementById('desktop-measured');
-    const mobileOutput = document.getElementById('mobile-measured');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    function animateIn(element) {
-        if (reduceMotion.matches || !element.animate) return;
-        element.animate([
-            { opacity: .7, transform: 'translateY(8px)' },
-            { opacity: 1, transform: 'translateY(0)' }
-        ], { duration: 260, easing: 'ease-out' });
+  const board = document.querySelector('.proof-board');
+  if (!board) return;
+  const shots = [...board.querySelectorAll('.proof-shot')];
+  const guides = board.querySelector('.proof-guides path');
+  const note = board.querySelector('.proof-note');
+  const count = board.querySelector('.proof-count');
+  const mono = board.querySelector('.proof-mono');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const designs = [
+    {
+      src: shots[0].querySelector('img').getAttribute('src'),
+      alt: shots[0].querySelector('img').alt,
+      note: note.lastChild.textContent.trim()
+    },
+    {
+      src: 'assets/previews/psychological Thumbnail/psy Thumbnail (1).webp',
+      alt: 'Enough. A tired man covers one eye in front of a clock.',
+      note: 'One word spans the frame. The hand over his eye tells the rest of the story.'
+    },
+    {
+      src: 'assets/previews/GeoPolitical Thumbnails/Geo Thumbnail (4).webp',
+      alt: 'Trade Backfired. Two world leaders frame a headline.',
+      note: 'The two faces point you towards the centre. A solid bar keeps the white letters clear of the map.'
+    },
+    {
+      src: 'assets/previews/Documentary Thumbnails/Doc Thumbnail (7).webp',
+      alt: 'Hidden Burden. A man in a suit beside a box of paperwork.',
+      note: 'I split the headline into two short lines. Each word gets enough space to stay readable.'
     }
+  ];
 
-    function measure() {
-        const desktopImage = desktopGrid.querySelector('.is-selected img');
-        const mobileImage = mobileGrid.querySelector('.is-selected img');
-        const desktopWidth = desktopImage.getBoundingClientRect().width;
-        const mobileWidth = mobileImage.getBoundingClientRect().width;
-        const phoneWidth = phone.getBoundingClientRect().width;
-        if (desktopWidth) desktopOutput.textContent = `${Math.round(desktopWidth)} px visible`;
-        if (mobileWidth) mobileOutput.textContent = `${Math.round(mobileWidth)} px thumbnail · ${Math.round(phoneWidth)} px phone`;
+  // Use actual display widths, including on small phones and after rotation.
+  function measure() {
+    const rects = shots.map(shot => shot.getBoundingClientRect());
+    const stage = board.querySelector('.proof-stage').getBoundingClientRect();
+    const segments = [];
+    shots.forEach((shot, index) => {
+      const label = shot.parentElement.querySelector('.proof-dimension');
+      const rect = rects[index];
+      label.textContent = Math.round(rect.width) + ' px';
+      if (!index) return;
+      const last = rects[index - 1];
+      for (const edge of ['top','bottom']) {
+        const start = (last.right - stage.left + 10) + ' ' + (last[edge] - stage.top);
+        const end = (rect.left - stage.left - 10) + ' ' + (rect[edge] - stage.top);
+        segments.push('M' + start + ' L' + end);
+      }
+    });
+    guides.setAttribute('d', segments.join(' '));
+  }
+  measure();
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(board);
+  else window.addEventListener('resize', measure);
+
+  let requested = 0;
+  let current = 0;
+  let version = 0;
+  async function change(direction) {
+    const token = ++version;
+    requested = (requested + direction + designs.length) % designs.length;
+    const item = designs[requested];
+    const image = new Image();
+    image.src = item.src;
+    try {
+      await image.decode();
+    } catch {
+      if (token === version) {
+        requested = current;
+        note.textContent = 'That image could not load. Please try again.';
+      }
+      return;
     }
-
-    function updateRange(range) {
-        const value = Number(range.value);
-        const percentage = 100 * (value - Number(range.min)) / (Number(range.max) - Number(range.min));
-        range.style.setProperty('--fill', `${percentage}%`);
-        if (range === desktopRange) desktopGrid.style.setProperty('--desktop-thumb', `${value}px`);
-        else phone.style.setProperty('--phone-width', `${value}px`);
-        requestAnimationFrame(measure);
+    if (version !== token) return;
+    current = requested;
+    if (!motion.matches && guides.animate) {
+      guides.animate(
+        [{ strokeDashoffset: 0 }, { strokeDashoffset: -50 * direction }],
+        { duration: 620, easing: 'ease-out' }
+      );
     }
-
-    [desktopRange, mobileRange].forEach(range => {
-        range.addEventListener('input', () => updateRange(range));
-        updateRange(range);
+    shots.forEach((shot, index) => {
+      const previous = shot.querySelector('img:last-child');
+      const incoming = image.cloneNode();
+      incoming.alt = index === 0 ? item.alt : '';
+      previous.alt = '';
+      shot.append(incoming);
+      if (motion.matches || !incoming.animate) {
+        previous.remove();
+        return;
+      }
+      const sweep = incoming.animate([
+        { clipPath: direction > 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)' },
+        { clipPath: 'inset(0 0 0 0)' }
+      ], { duration: 430, delay: index * 68, fill: 'backwards', easing: 'cubic-bezier(.21,.72,.23,1)' });
+      sweep.onfinish = sweep.oncancel = () => previous.remove();
     });
+    count.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(designs.length).padStart(2, '0');
+    const title = document.createElement('span');
+    title.className = 'sr-only';
+    title.textContent = item.alt + ' ';
+    note.replaceChildren(title, item.note);
+  }
 
-    section.querySelectorAll('.size-control').forEach(control => {
-        const range = control.querySelector('input[type="range"]');
-        control.querySelectorAll('[data-step]').forEach(button => {
-            button.addEventListener('click', () => {
-                if (button.dataset.step === '1') range.stepUp();
-                else range.stepDown();
-                updateRange(range);
-            });
-        });
-        control.querySelector('[data-reset]').addEventListener('click', () => {
-            range.value = range.defaultValue;
-            updateRange(range);
-        });
-    });
-
-    section.querySelectorAll('.visibility-choice').forEach(button => {
-        button.addEventListener('click', () => {
-            section.querySelectorAll('.visibility-choice').forEach(choice => {
-                const selected = choice === button;
-                choice.classList.toggle('is-active', selected);
-                choice.setAttribute('aria-pressed', String(selected));
-            });
-            [desktopGrid, mobileGrid].forEach(grid => {
-                const cards = Array.from(grid.querySelectorAll('.feed-card'));
-                cards.forEach(card => card.classList.toggle('is-selected', card.dataset.design === button.dataset.choice));
-                const selected = cards.find(card => card.dataset.design === button.dataset.choice);
-                if (selected) { grid.prepend(selected); animateIn(selected); }
-            });
-            section.querySelector('.phone-feed-scroll').scrollTop = 0;
-            requestAnimationFrame(measure);
-        });
-    });
-
-    section.querySelectorAll('[data-mode]').forEach(button => {
-        button.addEventListener('click', () => {
-            const mode = button.dataset.mode;
-            devices.dataset.view = mode;
-            laptopColumn.hidden = mode === 'mobile';
-            phoneColumn.hidden = mode === 'desktop';
-            if (!laptopColumn.hidden) animateIn(laptopColumn);
-            if (!phoneColumn.hidden) animateIn(phoneColumn);
-            section.querySelectorAll('[data-mode]').forEach(item => {
-                const selected = item === button;
-                item.classList.toggle('is-active', selected);
-                item.setAttribute('aria-pressed', String(selected));
-            });
-            requestAnimationFrame(measure);
-        });
-    });
-
-    if ('ResizeObserver' in window) {
-        const observer = new ResizeObserver(measure);
-        observer.observe(desktopGrid);
-        observer.observe(mobileGrid);
-        observer.observe(phone);
-        section.querySelectorAll('.feed-card img').forEach(image => observer.observe(image));
-    } else window.addEventListener('resize', measure);
-
-    if ('IntersectionObserver' in window && !reduceMotion.matches) {
-        const observer = new IntersectionObserver((entries, current) => {
-            if (!entries[0].isIntersecting) return;
-            section.querySelector('.visibility-heading').animate([
-                { opacity: .65, transform: 'translateY(18px)' },
-                { opacity: 1, transform: 'translateY(0)' }
-            ], { duration: 600, easing: 'cubic-bezier(.22,1,.36,1)' });
-            current.disconnect();
-        }, { threshold: .12 });
-        observer.observe(section);
-    }
+  board.querySelector('.proof-prev').addEventListener('click', () => change(-1));
+  board.querySelector('.proof-next').addEventListener('click', () => change(1));
+  mono.addEventListener('click', () => {
+    mono.setAttribute('aria-pressed', String(board.classList.toggle('monochrome')));
+  });
 })();

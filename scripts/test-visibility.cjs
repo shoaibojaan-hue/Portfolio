@@ -1,56 +1,75 @@
-// Lightweight interaction checks; these do not substitute for browser layout tests.
+// Exercise real size reporting, synchronised artwork and rapid changes with no DOM dependency.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const path = require('node:path');
 const vm = require('node:vm');
 
-class Element {
-    constructor(dataset = {}) { this.dataset = dataset; this.handlers = {}; this.attributes = {}; this.hidden = false; this.style = { setProperty: (k, v) => { this.style[k] = v; } }; this.classes = new Set(); this.classList = { toggle: (k, on) => on ? this.classes.add(k) : this.classes.delete(k) }; }
-    addEventListener(name, fn) { this.handlers[name] = fn; }
-    setAttribute(name, value) { this.attributes[name] = value; }
-    getBoundingClientRect() { return { width: 200 }; }
-    click() { this.handlers.click(); }
+let pending = [], resize;
+class Artwork {
+  decode() { return new Promise(resolve => pending.push(resolve)); }
+  cloneNode() { return { src: this.src, remove() {} }; }
 }
-const desktopRange = new Element(), mobileRange = new Element();
-for (const [el, min, max, value] of [[desktopRange, 120, 400, 320], [mobileRange, 180, 360, 240]]) {
-    Object.assign(el, { min, max, value, defaultValue: value, step: 10, stepUp() { this.value = Math.min(this.max, Number(this.value) + this.step); }, stepDown() { this.value = Math.max(this.min, Number(this.value) - this.step); } });
+const shots = [480,256,128].map((width, index) => {
+  const label = {};
+  return {
+    label, width,
+    image: { getAttribute: () => 'first.webp', alt: 'No Exit', remove() {} },
+    getBoundingClientRect() { return { width: this.width, left: index * 500, right: index * 500 + this.width, top: 0, bottom: 120 }; },
+    querySelector() { return this.image; },
+    parentElement: { querySelector: () => label },
+    append(image) { this.image = image; }
+  };
+});
+const control = () => ({
+  addEventListener(type, fn) { this[type] = fn; },
+  setAttribute(key, value) { this[key] = value; }
+});
+const note = { lastChild: { textContent: 'A sign' }, replaceChildren(title, text) { this.text = text; } };
+const elements = {
+  '.proof-prev': control(), '.proof-next': control(), '.proof-mono': control(),
+  '.proof-count': {}, '.proof-note': note, '.proof-guides path': control(),
+  '.proof-stage': { getBoundingClientRect: () => ({ left: 0, top: 0 }) }
+};
+const board = {
+  querySelector: key => elements[key],
+  querySelectorAll: () => shots,
+  classList: { toggle() { return this.state = !this.state; } }
+};
+class ResizeObserver {
+  constructor(listener) { resize = listener; }
+  observe() {}
 }
-const grids = [0, 1].map(() => {
-    const el = new Element();
-    el.cards = [0, 1, 2].map(i => { const card = new Element({ design: String(i) }); card.image = new Element(); if (!i) card.classes.add('is-selected'); return card; });
-    el.querySelectorAll = () => el.cards;
-    el.querySelector = () => el.cards.find(c => c.classes.has('is-selected')).image;
-    el.prepend = card => { el.cards = [card, ...el.cards.filter(c => c !== card)]; };
-    return el;
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../visibility.js'), 'utf8'), {
+  document: { querySelector: () => board, createElement: () => ({}) },
+  window: { ResizeObserver }, ResizeObserver, Image: Artwork,
+  matchMedia: () => ({ matches: true })
 });
-const choices = [0, 1, 2].map(i => new Element({ choice: String(i) }));
-const modes = ['compare', 'desktop', 'mobile'].map(mode => new Element({ mode }));
-const controls = [desktopRange, mobileRange].map(range => {
-    const control = new Element();
-    control.buttons = [new Element({ step: '-1' }), new Element({ step: '1' })];
-    control.reset = new Element();
-    control.querySelector = selector => selector.startsWith('input') ? range : control.reset;
-    control.querySelectorAll = () => control.buttons;
-    return control;
-});
-const laptop = new Element(), phoneColumn = new Element(), phone = new Element(), devices = new Element();
-const desktopOutput = new Element(), mobileOutput = new Element(), scroll = new Element();
-const section = new Element();
-section.querySelector = selector => ({ '.visibility-devices': devices, '.laptop-column': laptop, '.phone-column': phoneColumn, '.phone': phone, '.phone-feed-scroll': scroll })[selector];
-section.querySelectorAll = selector => ({ '.size-control': controls, '.visibility-choice': choices, '[data-mode]': modes })[selector] || [];
-const lookup = { 'mobile-readability': section, 'desktop-feed-grid': grids[0], 'mobile-feed-grid': grids[1], 'desktop-size': desktopRange, 'mobile-size': mobileRange, 'desktop-measured': desktopOutput, 'mobile-measured': mobileOutput };
-const context = { document: { getElementById: id => lookup[id] }, window: { matchMedia: () => ({ matches: true }), addEventListener() {} }, requestAnimationFrame: fn => fn() };
-vm.runInNewContext(fs.readFileSync('visibility.js', 'utf8'), context);
-choices[2].click();
-assert.equal(grids[0].cards[0].dataset.design, '2');
-assert.equal(grids[1].cards[0].dataset.design, '2');
-assert.equal(choices[2].attributes['aria-pressed'], 'true');
-modes[1].click(); assert.equal(phoneColumn.hidden, true); assert.equal(laptop.hidden, false);
-modes[2].click(); assert.equal(laptop.hidden, true); assert.equal(phoneColumn.hidden, false);
-modes[0].click(); assert.equal(laptop.hidden, false); assert.equal(phoneColumn.hidden, false);
-controls[0].buttons[1].click(); assert.equal(Number(desktopRange.value), 330); assert.equal(grids[0].style['--desktop-thumb'], '330px');
-controls[1].buttons[0].click(); assert.equal(Number(mobileRange.value), 230); assert.equal(phone.style['--phone-width'], '230px');
-desktopRange.value = 400; desktopRange.handlers.input(); assert.equal(grids[0].style['--desktop-thumb'], '400px');
-mobileRange.value = 360; mobileRange.handlers.input(); assert.equal(phone.style['--phone-width'], '360px');
-controls[0].reset.click(); controls[1].reset.click();
-assert.equal(Number(desktopRange.value), 320); assert.equal(Number(mobileRange.value), 240);
-console.log('Visibility selection, modes, slider inputs, step buttons and resets passed.');
+assert.deepEqual(shots.map(s => s.label.textContent), ['480 px','256 px','128 px']);
+shots[0].width = 310.75;
+resize();
+assert.equal(shots[0].label.textContent, '311 px');
+const mono = elements['.proof-mono'];
+mono.click();
+assert.equal(mono['aria-pressed'], 'true');
+mono.click();
+assert.equal(mono['aria-pressed'], 'false');
+(async () => {
+  const prev = elements['.proof-prev'], next = elements['.proof-next'];
+  const last = prev.click();
+  pending.pop()();
+  await last;
+  assert.match(elements['.proof-count'].textContent, /04 \/ 04/);
+  const old = next.click(), latest = next.click();
+  pending.pop()();
+  await latest;
+  pending.pop()();
+  await old;
+  assert(shots.every(shot => shot.image.src.includes('psy Thumbnail')));
+  assert.match(elements['.proof-count'].textContent, /02 \/ 04/);
+  const first = prev.click();
+  pending.pop()();
+  await first;
+  assert(shots.every(shot => shot.image.src === 'first.webp'));
+  assert.equal(note.text, 'A sign');
+  console.log('Measured widths, contrast toggle, wraparound and rapid design changes passed.');
+})().catch(error => { console.error(error); process.exitCode = 1; });
